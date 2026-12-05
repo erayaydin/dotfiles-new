@@ -1,0 +1,38 @@
+{{- $host := .chezmoi.hostname -}}
+{{- if eq .chezmoi.os "darwin" -}}
+{{-   $host = output "scutil" "--get" "ComputerName" | trim -}}
+{{- end -}}
+{{- $host = $host | lower -}}
+
+{{- $name := promptStringOnce . "name" "Full name" "Eray Aydın" -}}
+{{- $email := promptStringOnce . "email" "Personal email" "erayaydinn@protonmail.com" -}}
+{{- $profile := promptChoiceOnce . "profile" "Profile" (list "personal" "work") "personal" -}}
+{{- $gui := promptBoolOnce . "gui" "Graphical desktop on this machine" true -}}
+
+{{- $local := dict -}}
+{{- if hasKey . "local" }}{{ $local = .local }}{{ end -}}
+
+[data]
+  host = {{ $host | quote }}
+  name = {{ $name | quote }}
+  email = {{ $email | quote }}
+  profile = {{ $profile | quote }}
+  gui = {{ $gui }}
+
+# Machine-only overrides
+[data.local]
+{{- range $k, $v := $local }}
+  {{ $k }} = {{ if kindIs "string" $v }}{{ $v | quote }}{{ else }}{{ $v }}{{ end }}
+{{- end }}
+
+[diff]
+  exclude = ["scripts"]
+{{- if lookPath "delta" }}
+  pager = "delta"
+{{- end }}
+
+[status]
+  exclude = ["always"]
+
+[edit]
+  command = "nvim"
