@@ -2,3 +2,7 @@ pre-commit:
   commands:
     gitleaks:
       run: mise x -- gitleaks git --pre-commit --staged --redact --no-banner
+commit-msg:
+  commands:
+    conventional:
+      run: mise x -- cog verify --file {1}

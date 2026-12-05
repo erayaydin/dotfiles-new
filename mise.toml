@@ -1,3 +1,4 @@
 [tools]
+cocogitto = "7.0.0"
 gitleaks = "8.30.1"
 lefthook = "2.2.2"
