@@ -9,6 +9,12 @@ pre-commit:
     taplo:
       glob: "*.toml"
       run: mise x -- taplo fmt --check {staged_files}
+    shellcheck:
+      glob: "*.sh"
+      run: mise x -- shellcheck -x {staged_files}
+    shfmt:
+      glob: "*.sh"
+      run: mise x -- shfmt -d -i 4 -ci {staged_files}
 commit-msg:
   commands:
     conventional:
