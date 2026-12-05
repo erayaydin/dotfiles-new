@@ -18,6 +18,9 @@ pre-commit:
     jactionlint:
       glob: ".github/workflows/*.{yml,yaml}"
       run: mise x -- jactionlint {staged_files}
+    just:
+      glob: "justfile"
+      run: mise x -- just --fmt --check
 commit-msg:
   commands:
     conventional:
