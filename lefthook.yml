@@ -15,6 +15,9 @@ pre-commit:
     shfmt:
       glob: "*.sh"
       run: mise x -- shfmt -d -i 4 -ci {staged_files}
+    jactionlint:
+      glob: ".github/workflows/*.{yml,yaml}"
+      run: mise x -- jactionlint {staged_files}
 commit-msg:
   commands:
     conventional:
