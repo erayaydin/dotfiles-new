@@ -1,0 +1,19 @@
+{{- $h := includeTemplate "host" . | fromJson -}}
+{{- $native := list -}}
+{{- $aur := list -}}
+{{- range $set := $h.sets -}}
+{{-   $native = concat $native (dig $set list $.packages.arch) -}}
+{{-   $aur = concat $aur (dig $set list $.packages.aur) -}}
+{{- end -}}
+#!/usr/bin/env bash
+# Installs the package sets of this host.
+# Re-runs whenever the rendered list changes.
+set -euo pipefail
+
+native=({{ $native | uniq | sortAlpha | join " " }})
+aur=({{ $aur | uniq | sortAlpha | join " " }})
+
+sudo pacman -S --needed --noconfirm "${native[@]}"
+if [ ${#aur[@]} -gt 0 ]; then
+    yay -S --needed "${aur[@]}"
+fi

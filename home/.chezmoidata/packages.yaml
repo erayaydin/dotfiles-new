@@ -1,0 +1,217 @@
+# Packages per manager, grouped by set
+packages:
+  arch:
+    tpad:
+      - base
+      - base-devel
+      - linux
+      - linux-firmware
+      - intel-ucode
+      - refind
+      - cryptsetup
+      - lvm2
+      - nvidia-open
+      - nvidia-utils
+      - nvidia-settings
+      - vulkan-intel
+      - mesa-utils
+      - sof-firmware
+      - alsa-firmware
+      - iwd
+      - impala
+      - iw
+      - bluez-utils
+      - bluetui
+      - ddcutil
+      - solaar
+      - ntfs-3g
+      - gparted
+      - hwinfo
+      - usbutils
+      - perf
+    cli:
+      - 7zip
+      - bat
+      - bind
+      - eza
+      - fastfetch
+      - fd
+      - fzf
+      - git
+      - git-delta
+      - git-lfs
+      - glow
+      - jq
+      - just
+      - lazygit
+      - neovim
+      - ripgrep
+      - tree-sitter-cli
+      - uv
+      - mise
+      - wget
+      - zoxide
+      - chezmoi
+      - github-cli
+      - pass
+      - tmux
+      - ranger
+      - w3m
+      - hyperfine
+      - ncdu
+      - man-db
+      - man-pages
+      - texinfo
+      - openssh
+      - openbsd-netcat
+      - socat
+      - rsync
+      - tree
+      - unzip
+      - zip
+      - unrar
+      - vim
+      - pwgen
+      - pacman-contrib
+      - urlscan
+      - xclip
+      - xdotool
+      - ffmpeg
+    shell:
+      - zsh-autosuggestions
+      - zsh-completions
+      - zsh-syntax-highlighting
+      - zsh
+    runtimes:
+      - nodejs
+      - npm
+      - nvm
+      - pnpm
+      - yarn
+      - python
+      - python-pip
+      - python-pipx
+      - python-virtualenv
+    mail:
+      - neomutt
+      - isync
+      - msmtp
+      - notmuch
+    dev:
+      - docker
+      - docker-compose
+      - docker-buildx
+      - kubectl
+      - k9s
+      - make
+      - cmake
+      - terraform
+      - wireguard-tools
+      - rustup
+      - lldb
+      - doxygen
+      - graphviz
+      - webkit2gtk-4.1
+      - mono
+      - mono-msbuild
+      - go-task
+    dev-php:
+      - composer
+      - php
+      - php-cgi
+      - php-fpm
+      - php-gd
+      - php-imagick
+      - php-mongodb
+      - php-pgsql
+      - php-redis
+      - php-sqlite
+    desktop-x11:
+      - xorg-server
+      - xorg-xinit
+      - xorg-xev
+      - i3-wm
+      - polybar
+      - picom
+      - rofi
+      - dunst
+      - feh
+      - maim
+      - arandr
+      - appmenu-gtk-module
+      - xdg-user-dirs
+      - papirus-icon-theme
+      - noto-fonts-emoji
+      - ttf-firacode-nerd
+      - pipewire-alsa
+      - pipewire-pulse
+      - wireplumber
+      - alsa-utils
+      - pamixer
+      - pavucontrol
+      - lib32-libpulse
+      - mupdf
+      - gucharmap
+    apps:
+      - wezterm
+      - qutebrowser
+      - discord
+      - vlc
+      - obsidian
+      - protonmail-bridge
+      - chromium
+      - wireshark-qt
+      - vlc-plugin-ffmpeg
+      - openresolv
+    games:
+      - steam
+    virt:
+      - qemu-audio-pipewire
+      - qemu-chardev-spice
+      - qemu-hw-display-virtio-gpu
+      - qemu-hw-display-virtio-vga
+      - qemu-hw-usb-redirect
+      - qemu-hw-usb-smartcard
+      - qemu-ui-opengl
+      - qemu-ui-sdl
+  aur:
+    tpad:
+      - light
+    cli:
+      - oh-my-posh-bin
+      - gotop
+      - witr
+      - backlog.md
+    mail:
+      - oama-bin
+      - cyrus-sasl-xoauth2-git
+    dev:
+      - claude-code
+      - docker-rootless-extras
+      - k3s-bin
+    desktop-x11:
+      - betterlockscreen
+      - nordzy-cursors
+      - fbterm
+    apps:
+      - ferdium
+      - homekeeper-bin
+      - netbird
+      - sanalyer-bin
+    ide:
+      - intellij-idea-ultimate-edition
+      - phpstorm
+      - goland
+      - pycharm
+      - rider
+      - webstorm
+      - clion
+      - rustrover
+      - android-studio
+      - unityhub
+    games:
+      - wowup-cf-bin
+      - faugus-launcher
+      - gfxbench
+    virt:
+      - quickemu

@@ -1,0 +1,9 @@
+# Package sets per host.
+hosts:
+  eray-tpad:
+    sets: [cli, shell, runtimes, mail, dev, dev-php, desktop-x11, apps,
+           ide, games, virt, tpad]
+  dotfiles-vm:
+    sets: [cli, shell, runtimes, mail, dev, desktop-x11, apps]
+  default:
+    sets: [cli, shell]

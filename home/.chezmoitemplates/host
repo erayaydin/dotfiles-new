@@ -1,0 +1,2 @@
+{{- /* This machine's entry in hosts.yaml (or `default`) as JSON. Usage: includeTemplate "host" . | fromJson */ -}}
+{{- index .hosts .host | default .hosts.default | toJson -}}
