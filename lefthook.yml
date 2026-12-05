@@ -6,6 +6,9 @@ pre-commit:
     yamllint:
       glob: "*.{yml,yaml}"
       run: mise x -- yamllint -s {staged_files}
+    taplo:
+      glob: "*.toml"
+      run: mise x -- taplo fmt --check {staged_files}
 commit-msg:
   commands:
     conventional:
