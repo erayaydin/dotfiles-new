@@ -12,3 +12,7 @@
 Library
 Library/**
 {{ end }}
+
+{{ if ne .chezmoi.os "windows" }}
+.chezmoiscripts/windows/**
+{{ end }}

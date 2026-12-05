@@ -36,3 +36,9 @@
 
 [edit]
   command = "nvim"
+{{- if eq .chezmoi.os "windows" }}
+
+[interpreters.ps1]
+  command = "pwsh"
+  args = ["-NoLogo", "-NoProfile"]
+{{- end }}

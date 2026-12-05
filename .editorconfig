@@ -11,5 +11,5 @@ indent_size = 2
 [*.md]
 trim_trailing_whitespace = false
 
-[{*.sh,*.sh.tmpl,justfile}]
+[{*.sh,*.sh.tmpl,*.ps1,*.ps1.tmpl,justfile}]
 indent_size = 4
