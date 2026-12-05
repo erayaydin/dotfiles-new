@@ -1,7 +1,11 @@
 pre-commit:
+  parallel: true
   commands:
     gitleaks:
       run: mise x -- gitleaks git --pre-commit --staged --redact --no-banner
+    yamllint:
+      glob: "*.{yml,yaml}"
+      run: mise x -- yamllint -s {staged_files}
 commit-msg:
   commands:
     conventional:
