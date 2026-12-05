@@ -1,0 +1,4 @@
+# generated from .chezmoidata/env.yaml
+{{- range $k, $v := .env.common }}
+{{ $k }}="{{ $v | replace "{home}" "$HOME" }}"
+{{- end }}
