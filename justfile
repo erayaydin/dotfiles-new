@@ -18,3 +18,22 @@ sb-reset:
 # render one template with the sandbox data: `just render home/.chezmoiscripts/arch/...tmpl [--override-data '{...}']`
 render file *args:
     @just sb execute-template "${@:2}" < "{{ file }}"
+
+# lint all
+lint: lint-yaml lint-toml lint-sh lint-just secrets
+
+lint-yaml:
+    mise x -- yamllint -s $(git ls-files '*.yml' '*.yaml')
+
+lint-toml:
+    mise x -- taplo fmt --check $(git ls-files '*.toml')
+
+lint-sh:
+    mise x -- shellcheck -x $(git ls-files '*.sh')
+    mise x -- shfmt -d -i 4 -ci $(git ls-files '*.sh')
+
+lint-just:
+    just --fmt --check
+
+secrets:
+    mise x -- gitleaks git --redact --no-banner
