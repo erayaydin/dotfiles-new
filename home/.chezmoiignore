@@ -6,3 +6,9 @@
 .local/etc/environment.d
 .local/etc/environment.d/**
 {{ end }}
+
+{{ if ne .chezmoi.os "darwin" }}
+.chezmoiscripts/darwin/**
+Library
+Library/**
+{{ end }}
