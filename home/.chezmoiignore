@@ -1,0 +1,3 @@
+{{ if not (and (eq .chezmoi.os "linux") (eq (dig "osRelease" "id" "" .chezmoi) "arch")) }}
+.chezmoiscripts/arch/**
+{{ end }}
