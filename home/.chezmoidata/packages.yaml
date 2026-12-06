@@ -215,3 +215,144 @@ packages:
       - gfxbench
     virt:
       - quickemu
+  brew:
+    cli:
+      - sevenzip
+      - bat
+      - eza
+      - fastfetch
+      - fd
+      - fzf
+      - git
+      - git-delta
+      - git-lfs
+      - glow
+      - jq
+      - just
+      - lazygit
+      - neovim
+      - ripgrep
+      - tree-sitter-cli
+      - uv
+      - mise
+      - wget
+      - zoxide
+      - oh-my-posh
+      - chezmoi
+      - gh
+      - pass
+      - tmux
+      - ranger
+      - w3m
+      - hyperfine
+      - ncdu
+      - gnu-time
+      - watch
+      - exiftool
+      - imagemagick
+      - poppler
+      - patchutils
+      - git-filter-repo
+      - httpie
+      - libcaca
+      - mole
+    shell:
+      - zsh-autosuggestions
+      - zsh-completions
+      - zsh-syntax-highlighting
+      - lujstn/tap/pinentry-touchid
+    runtimes:
+      - node
+      - pnpm
+      - yarn
+      - python
+      - pipx
+      - virtualenv
+    mail:
+      - neomutt
+    dev:
+      - kubernetes-cli
+      - k9s
+      - make
+      - cmake
+      - hashicorp/tap/terraform
+      - act
+      - actionlint
+    dev-php:
+      - composer
+      - php-cs-fixer
+    apps:
+      - erayaydin/tap/homekeeper
+      - gitmux
+      - tasksh
+      - taskwarrior-tui
+    work:
+      - bazelisk
+      - doctl
+      - fastly
+      - flyctl
+      - gofumpt
+      - gradle
+      - cocoapods
+      - watchman
+      - oasdiff/oasdiff/oasdiff
+      - openapi-diff
+      - openapi-generator
+      - redocly-cli
+      - spectral-cli
+      - vacuum
+      - editorconfig-checker
+      - py-spy
+      - pygments
+      - stylua
+      - luarocks
+      - scrcpy
+      - minikube
+      - wtfis
+      - nghttp2
+      - jcode
+      - gcc
+      - mono
+  cask:
+    dev:
+      - docker-desktop
+      - claude-code
+    apps:
+      - wezterm
+      - ferdium
+      - discord
+      - vlc
+      - proton-mail-bridge
+      - netbird-app
+      - google-chrome
+      - firefox@developer-edition
+      - thunderbird
+      - localsend
+      - kde-connect
+      - raycast
+      - bartender
+      - caffeine
+      - pearcleaner
+      - setapp
+      - ukelele
+      - notion
+      - slack
+      - fellow
+      - postman
+      - ngrok
+      - protonvpn
+      - tailscale-app
+      - claude
+      - grammarly-desktop
+      - erayaydin/tap/homekeeper-app
+    ide:
+      - intellij-idea
+      - phpstorm
+      - goland
+      - pycharm
+      - rider
+      - webstorm
+      - android-studio
+      - visual-studio-code
+    work:
+      - flutter

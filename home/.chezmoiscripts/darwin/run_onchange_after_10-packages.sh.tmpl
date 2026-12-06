@@ -1,0 +1,21 @@
+{{- $h := includeTemplate "host" . | fromJson -}}
+{{- $brew := list -}}
+{{- $cask := list -}}
+{{- range $set := $h.sets -}}
+{{-   $brew = concat $brew (dig $set list $.packages.brew) -}}
+{{-   $cask = concat $cask (dig $set list $.packages.cask) -}}
+{{- end -}}
+#!/bin/bash
+# Installs the package sets of this host.
+# Re-runs whenever the rendered list changes.
+set -euo pipefail
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+brew bundle --no-upgrade --file=- <<'BREWFILE'
+{{ range $brew | uniq | sortAlpha -}}
+brew "{{ . }}"
+{{ end -}}
+{{ range $cask | uniq | sortAlpha -}}
+cask "{{ . }}"
+{{ end -}}
+BREWFILE

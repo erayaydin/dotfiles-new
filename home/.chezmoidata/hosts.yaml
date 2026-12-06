@@ -3,6 +3,8 @@ hosts:
   eray-tpad:
     sets: [cli, shell, runtimes, mail, dev, dev-php, desktop-x11, apps,
            ide, games, virt, tpad]
+  eray-fingerprintmacbook:
+    sets: [cli, shell, runtimes, mail, dev, dev-php, apps, ide, work]
   dotfiles-vm:
     sets: [cli, shell, runtimes, mail, dev, desktop-x11, apps]
   default:
