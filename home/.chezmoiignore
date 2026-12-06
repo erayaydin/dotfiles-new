@@ -21,6 +21,8 @@
 .local/etc/picom/**
 .local/etc/gtk-3.0
 .local/etc/gtk-3.0/**
+.local/etc/homekeeper
+.local/etc/homekeeper/**
 .local/etc/qutebrowser
 .local/etc/qutebrowser/**
 .local/etc/mimeapps.list

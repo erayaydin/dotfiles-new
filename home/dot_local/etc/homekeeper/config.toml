@@ -1,0 +1,12 @@
+[global]
+allow = []
+
+# Watched folders
+[[watch]]
+path = "~"
+
+[[watch]]
+path = "${XDG_CONFIG_HOME:-~/.local/etc}"
+
+[[watch]]
+path = "${XDG_DATA_HOME:-~/.local/share}"
