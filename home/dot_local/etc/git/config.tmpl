@@ -1,0 +1,36 @@
+{{- $st := includeTemplate "state" . | fromJson -}}
+[user]
+	name = {{ .name }}
+	email = {{ .email }}
+	signingkey = B74642495027825F59B521201ADCAE732A0FC5A8
+[commit]
+	gpgsign = {{ $st.gpg }}
+[tag]
+	gpgSign = {{ $st.gpg }}
+{{- with lookPath "gpg" }}
+[gpg]
+	program = {{ . | replace "\\" "/" }}
+{{- end }}
+
+[init]
+	defaultBranch = main
+[pull]
+	rebase = false
+[core]
+	editor = nvim
+	pager = delta
+{{- if eq .chezmoi.os "windows" }}
+	sshCommand = C:/Windows/System32/OpenSSH/ssh.exe
+{{- end }}
+[interactive]
+	diffFilter = delta --color-only
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[alias]
+	lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+
+[includeIf "gitdir:~/Code/Company/Fingerprint/"]
+	path = ~/Code/Company/Fingerprint/.gitconfig
