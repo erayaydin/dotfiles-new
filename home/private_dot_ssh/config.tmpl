@@ -1,0 +1,9 @@
+# Machine-only hosts
+Include config.d/*.conf
+
+Host *
+  AddKeysToAgent {{ dig "local" "ssh_key_lifetime" .defaults.ssh.key_lifetime . }}
+  IdentityFile ~/.ssh/id_ed25519
+{{- if eq .chezmoi.os "darwin" }}
+  UseKeychain yes
+{{- end }}
