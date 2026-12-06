@@ -23,7 +23,6 @@ packages:
       - bluez-utils
       - bluetui
       - ddcutil
-      - solaar
       - ntfs-3g
       - gparted
       - hwinfo
