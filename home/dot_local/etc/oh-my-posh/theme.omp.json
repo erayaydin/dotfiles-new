@@ -38,7 +38,8 @@
           "background": "#89B4FA",
           "foreground": "#1E1E2E",
           "options": {
-            "style": "agnoster",
+            "style": "agnoster_short",
+            "max_depth": 3,
             "folder_icon": "",
             "folder_separator_icon": "  ",
             "home_icon": ""
