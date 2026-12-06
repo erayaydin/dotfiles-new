@@ -27,6 +27,8 @@
 .local/etc/homekeeper/**
 .local/etc/qutebrowser
 .local/etc/qutebrowser/**
+.local/etc/upm
+.local/etc/upm/**
 .local/etc/mimeapps.list
 .local/etc/user-dirs.conf
 .local/etc/user-dirs.dirs
