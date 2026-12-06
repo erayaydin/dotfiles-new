@@ -19,6 +19,8 @@
 .local/etc/dunst/**
 .local/etc/picom
 .local/etc/picom/**
+.local/etc/fbterm
+.local/etc/fbterm/**
 .local/etc/gtk-3.0
 .local/etc/gtk-3.0/**
 .local/etc/homekeeper
