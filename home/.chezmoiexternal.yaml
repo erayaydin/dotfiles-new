@@ -1,0 +1,11 @@
+# Third-party repos, cloned over https
+
+# tmux plugins
+.local/share/tmux/plugins/tmux-fzf-url:
+  type: git-repo
+  url: https://github.com/wfxr/tmux-fzf-url.git
+  refreshPeriod: 168h
+.local/share/tmux/plugins/tmux-sessionx:
+  type: git-repo
+  url: https://github.com/omerxx/tmux-sessionx.git
+  refreshPeriod: 168h

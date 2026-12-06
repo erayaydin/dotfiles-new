@@ -43,4 +43,6 @@ Documents/**
 .local/etc/tmux/**
 .local/etc/zsh
 .local/etc/zsh/**
+.local/share/tmux
+.local/share/tmux/**
 {{ end }}
