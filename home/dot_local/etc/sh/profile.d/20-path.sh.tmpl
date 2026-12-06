@@ -5,6 +5,9 @@
 path append "$ANDROID_HOME/emulator"
 path append "$ANDROID_HOME/platform-tools"
 
+# Go
+path append "$GOPATH/bin"
+
 path prepend "$XDG_LIB_HOME/bin/common"
 path prepend "$XDG_LIB_HOME/bin/{{ .chezmoi.os }}"
 path prepend "$HOME/.local/bin"

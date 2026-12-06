@@ -105,6 +105,7 @@ packages:
       - make
       - cmake
       - terraform
+      - go
       - rustup
       - lldb
       - doxygen
@@ -271,6 +272,7 @@ packages:
       - make
       - cmake
       - hashicorp/tap/terraform
+      - go
       - act
       - actionlint
     dev-php:
