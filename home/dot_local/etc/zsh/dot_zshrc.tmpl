@@ -35,6 +35,9 @@ zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path "$XDG_CACHE_HOME/zsh/zcompcache"
 
+# Prompt
+eval "$(oh-my-posh init zsh --config "$XDG_CONFIG_HOME/oh-my-posh/theme.omp.json")"
+
 # fzf
 source <(fzf --zsh)
 

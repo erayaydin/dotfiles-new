@@ -1,0 +1,65 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "final_space": true,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "status",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "background": "#F38BA8",
+          "foreground": "#1E1E2E",
+          "template": "  {{ .Code }} "
+        },
+        {
+          "type": "root",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "background": "#FAB387",
+          "foreground": "#1E1E2E",
+          "template": "  "
+        },
+        {
+          "type": "session",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "background": "#313244",
+          "foreground": "#CDD6F4",
+          "template": "{{ if .SSHSession }} {{ .UserName }}@{{ .HostName }} {{ end }}"
+        },
+        {
+          "type": "path",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "background": "#89B4FA",
+          "foreground": "#1E1E2E",
+          "options": {
+            "style": "agnoster",
+            "folder_icon": "",
+            "folder_separator_icon": "  ",
+            "home_icon": ""
+          },
+          "template": " {{ .Path }} "
+        },
+        {
+          "type": "git",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "background": "#A6E3A1",
+          "foreground": "#1E1E2E",
+          "background_templates": [
+            "{{ if or .Working.Changed .Staging.Changed }}#F9E2AF{{ end }}"
+          ],
+          "options": {
+            "fetch_status": true
+          },
+          "template": " {{ .HEAD }}{{ if or .Working.Changed .Staging.Changed }} ±{{ end }} "
+        }
+      ]
+    }
+  ]
+}
