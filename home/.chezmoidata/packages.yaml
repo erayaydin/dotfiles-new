@@ -266,8 +266,6 @@ packages:
       - python
       - pipx
       - virtualenv
-    mail:
-      - neomutt
     dev:
       - kubernetes-cli
       - k9s
