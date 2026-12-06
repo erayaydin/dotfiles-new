@@ -7,6 +7,8 @@
 .local/etc/X11/**
 .local/etc/i3
 .local/etc/i3/**
+.local/etc/polybar
+.local/etc/polybar/**
 .local/etc/sh/interactive.d/80-screens.sh
 {{ end }}
 
