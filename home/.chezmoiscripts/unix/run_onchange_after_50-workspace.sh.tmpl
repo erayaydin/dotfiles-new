@@ -25,7 +25,10 @@ checkout() {
     fi
     echo "workspace: $1"
     if [ -n "${3:-}" ]; then
-        (cd "$target" && sh -c "$3")
+        (
+            cd "$target"
+            sh -c "$3"
+        )
     fi
 }
 
