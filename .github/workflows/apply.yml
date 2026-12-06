@@ -1,0 +1,80 @@
+name: apply
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dry-run:
+    name: ${{ matrix.host }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            host: eray-tpad
+            data: '{"host":"eray-tpad","chezmoi":{"osRelease":{"id":"arch"}}}'
+          - os: macos-latest
+            host: eray-fingerprintmacbook
+            data: '{"host":"eray-fingerprintmacbook"}'
+          - os: windows-latest
+            host: eray-tpadwin
+            data: '{"host":"eray-tpadwin"}'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      DATA: ${{ matrix.data }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92  # v5.5.0
+        with:
+          install_args: chezmoi shellcheck
+      - name: apply and render
+        run: |
+          cz() {
+              mise x -- chezmoi --source="$GITHUB_WORKSPACE" --override-data "$DATA" "$@"
+          }
+          cz init --promptDefaults
+          cz apply --exclude=scripts --verbose
+          cz verify --exclude=scripts
+          mkdir -p "$RUNNER_TEMP/rendered"
+          for target in $(cz managed --include=scripts --path-style=absolute); do
+              cz cat "$target" >"$RUNNER_TEMP/rendered/$(basename "$target")"
+          done
+          ls -l "$RUNNER_TEMP/rendered"
+      - name: shellcheck the rendered scripts
+        if: runner.os != 'Windows'
+        run: |
+          for f in "$RUNNER_TEMP"/rendered/*.sh; do
+              if [ -s "$f" ]; then
+                  mise x -- shellcheck "$f"
+              fi
+          done
+      - name: PSScriptAnalyzer on the rendered scripts and bootstrap.ps1
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Force -Scope CurrentUser
+          $exclude = 'PSAvoidUsingWriteHost', 'PSAvoidUsingInvokeExpression'
+          $files = @(Get-ChildItem "$env:RUNNER_TEMP\rendered\*.ps1" | Where-Object Length -gt 0)
+          $files += Get-Item bootstrap\bootstrap.ps1
+          $found = foreach ($f in $files) {
+              Invoke-ScriptAnalyzer $f.FullName -Severity Error, Warning -ExcludeRule $exclude
+          }
+          if ($found) {
+              $found | Format-Table -AutoSize
+              throw 'PSScriptAnalyzer found problems'
+          }
