@@ -17,4 +17,8 @@ Library/**
 .chezmoiscripts/unix/**
 .local/etc/environment.d
 .local/etc/environment.d/**
+.local/etc/sh
+.local/etc/sh/**
+.local/etc/zsh
+.local/etc/zsh/**
 {{ end }}
