@@ -1,0 +1,4 @@
+#!/bin/sh
+# gpg-agent.conf hash: {{ includeTemplate "dot_local/var/lib/private_gnupg/gpg-agent.conf.tmpl" . | sha256sum }}
+set -eu
+gpgconf --reload gpg-agent

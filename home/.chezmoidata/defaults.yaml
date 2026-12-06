@@ -1,0 +1,5 @@
+# Defaults a machine can override in [data.local] of its chezmoi.toml
+defaults:
+  gpg:
+    default_cache_ttl: 3600
+    max_cache_ttl: 28800

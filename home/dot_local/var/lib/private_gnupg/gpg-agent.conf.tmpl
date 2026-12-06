@@ -1,0 +1,5 @@
+default-cache-ttl {{ dig "local" "gpg_default_cache_ttl" .defaults.gpg.default_cache_ttl . }}
+max-cache-ttl {{ dig "local" "gpg_max_cache_ttl" .defaults.gpg.max_cache_ttl . }}
+{{- if eq .chezmoi.os "darwin" }}
+pinentry-program /opt/homebrew/opt/pinentry-touchid/bin/pinentry-touchid
+{{- end }}

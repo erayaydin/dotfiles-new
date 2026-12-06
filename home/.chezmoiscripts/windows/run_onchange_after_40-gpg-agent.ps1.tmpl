@@ -1,0 +1,3 @@
+# gpg-agent.conf hash: {{ includeTemplate "dot_local/var/lib/private_gnupg/gpg-agent.conf.tmpl" . | sha256sum }}
+$ErrorActionPreference = 'Stop'
+gpgconf --reload gpg-agent
