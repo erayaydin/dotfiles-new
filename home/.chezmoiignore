@@ -19,6 +19,9 @@
 .local/etc/gtk-3.0/**
 .local/etc/qutebrowser
 .local/etc/qutebrowser/**
+.local/etc/mimeapps.list
+.local/etc/user-dirs.conf
+.local/etc/user-dirs.dirs
 .local/etc/sh/interactive.d/80-screens.sh
 {{ end }}
 
