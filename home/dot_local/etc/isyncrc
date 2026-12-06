@@ -1,0 +1,288 @@
+# mbsync
+
+# Defaults
+Create Both
+Expunge Both
+Remove Both
+SyncState *
+CopyArrivalDate yes
+
+#############################################################################
+# Proton (Bridge)
+#############################################################################
+# BEGIN proton
+IMAPAccount proton
+Host 127.0.0.1
+Port 1143
+User erayaydinn@protonmail.com
+PassCmd "pass show protonmail.com/erayaydinn/bridge-imap | head -n1"
+TLSType STARTTLS
+CertificateFile ~/.local/etc/protonmail/bridge-v3/cert.pem
+AuthMechs LOGIN
+PipelineDepth 1
+Timeout 120
+
+IMAPStore proton-remote
+Account proton
+
+MaildirStore proton-local
+Path ~/.local/share/mail/proton/
+Inbox ~/.local/share/mail/proton/INBOX
+SubFolders Verbatim
+
+# "All Mail" and "Starred" are virtual in Proton
+Channel proton-main
+Far :proton-remote:
+Near :proton-local:
+Patterns * !"All Mail" !Starred !Trash
+Create Near
+
+# Trash: upload only
+Channel proton-trash
+Far :proton-remote:Trash
+Near :proton-local:Trash
+Sync PushNew
+Create Far
+Expunge None
+Remove None
+
+Group proton
+Channel proton-main
+Channel proton-trash
+
+Group proton-quick
+Channel proton-main
+# END proton
+
+#############################################################################
+# Gmail: erayaydin2016@gmail.com (app password)
+#############################################################################
+IMAPAccount gmail
+Host imap.gmail.com
+Port 993
+User erayaydin2016@gmail.com
+PassCmd "pass show gmail.com/erayaydin2016/isync | head -n1"
+TLSType IMAPS
+AuthMechs LOGIN
+CertificateFile /etc/ssl/certs/ca-certificates.crt
+PipelineDepth 50
+Timeout 120
+
+IMAPStore gmail-remote
+Account gmail
+
+MaildirStore gmail-local
+Path ~/.local/share/mail/gmail/
+Inbox ~/.local/share/mail/gmail/INBOX
+SubFolders Verbatim
+
+Channel gmail-inbox
+Far :gmail-remote:INBOX
+Near :gmail-local:INBOX
+
+Channel gmail-archive
+Far ":gmail-remote:[Gmail]/All Mail"
+Near :gmail-local:Archive
+
+Channel gmail-sent
+Far ":gmail-remote:[Gmail]/Sent Mail"
+Near :gmail-local:Sent
+
+Channel gmail-drafts
+Far ":gmail-remote:[Gmail]/Drafts"
+Near :gmail-local:Drafts
+
+# Trash: upload only
+Channel gmail-trash
+Far ":gmail-remote:[Gmail]/Trash"
+Near :gmail-local:Trash
+Sync PushNew
+Create Far
+Expunge None
+Remove None
+
+Channel gmail-spam
+Far ":gmail-remote:[Gmail]/Spam"
+Near :gmail-local:Spam
+
+Channel gmail-starred
+Far ":gmail-remote:[Gmail]/Starred"
+Near :gmail-local:Starred
+
+# Labels
+Channel gmail-labels
+Far :gmail-remote:
+Near :gmail-local:
+Patterns * !INBOX ![Gmail]* !Archive !Sent !Drafts !Trash !Spam !Starred
+Create Near
+
+Group gmail
+Channel gmail-inbox
+Channel gmail-archive
+Channel gmail-sent
+Channel gmail-drafts
+Channel gmail-trash
+Channel gmail-spam
+Channel gmail-starred
+Channel gmail-labels
+
+#############################################################################
+# Fingerprint: eray.aydin@fingerprint.com (app password)
+#############################################################################
+IMAPAccount fingerprint
+Host imap.gmail.com
+Port 993
+User eray.aydin@fingerprint.com
+PassCmd "pass show fingerprint/gmail/bridge | head -n1"
+AuthMechs LOGIN
+TLSType IMAPS
+CertificateFile /etc/ssl/certs/ca-certificates.crt
+PipelineDepth 50
+Timeout 120
+
+IMAPStore fingerprint-remote
+Account fingerprint
+
+MaildirStore fingerprint-local
+Path ~/.local/share/mail/fingerprint/
+Inbox ~/.local/share/mail/fingerprint/INBOX
+SubFolders Verbatim
+
+Channel fingerprint-inbox
+Far :fingerprint-remote:INBOX
+Near :fingerprint-local:INBOX
+
+Channel fingerprint-archive
+Far ":fingerprint-remote:[Gmail]/All Mail"
+Near :fingerprint-local:Archive
+
+Channel fingerprint-sent
+Far ":fingerprint-remote:[Gmail]/Sent Mail"
+Near :fingerprint-local:Sent
+
+Channel fingerprint-drafts
+Far ":fingerprint-remote:[Gmail]/Drafts"
+Near :fingerprint-local:Drafts
+
+# Trash: upload only
+Channel fingerprint-trash
+Far ":fingerprint-remote:[Gmail]/Trash"
+Near :fingerprint-local:Trash
+Sync PushNew
+Create Far
+Expunge None
+Remove None
+
+Channel fingerprint-spam
+Far ":fingerprint-remote:[Gmail]/Spam"
+Near :fingerprint-local:Spam
+
+Channel fingerprint-starred
+Far ":fingerprint-remote:[Gmail]/Starred"
+Near :fingerprint-local:Starred
+
+Channel fingerprint-labels
+Far :fingerprint-remote:
+Near :fingerprint-local:
+Patterns * !INBOX ![Gmail]* !Archive !Sent !Drafts !Trash !Spam !Starred
+Create Near
+
+Group fingerprint
+Channel fingerprint-inbox
+Channel fingerprint-archive
+Channel fingerprint-sent
+Channel fingerprint-drafts
+Channel fingerprint-trash
+Channel fingerprint-spam
+Channel fingerprint-starred
+Channel fingerprint-labels
+
+#############################################################################
+# Workshopsoft: hello@workshopsoft.io (app password)
+#############################################################################
+IMAPAccount workshopsoft
+Host imap.gmail.com
+Port 993
+User hello@workshopsoft.io
+PassCmd "pass show workshopsoft/gmail.com/hello-bridge | head -n1"
+AuthMechs LOGIN
+TLSType IMAPS
+CertificateFile /etc/ssl/certs/ca-certificates.crt
+PipelineDepth 50
+Timeout 120
+
+IMAPStore workshopsoft-remote
+Account workshopsoft
+
+MaildirStore workshopsoft-local
+Path ~/.local/share/mail/workshopsoft/
+Inbox ~/.local/share/mail/workshopsoft/INBOX
+SubFolders Verbatim
+
+# Turkish folder names
+Channel workshopsoft-inbox
+Far :workshopsoft-remote:INBOX
+Near :workshopsoft-local:INBOX
+
+Channel workshopsoft-archive
+Far ":workshopsoft-remote:[Gmail]/Tüm Postalar"
+Near :workshopsoft-local:Archive
+
+Channel workshopsoft-sent
+Far ":workshopsoft-remote:[Gmail]/Gönderilmiş Postalar"
+Near :workshopsoft-local:Sent
+
+Channel workshopsoft-drafts
+Far ":workshopsoft-remote:[Gmail]/Taslaklar"
+Near :workshopsoft-local:Drafts
+
+# Trash: upload only
+Channel workshopsoft-trash
+Far ":workshopsoft-remote:[Gmail]/Çöp kutusu"
+Near :workshopsoft-local:Trash
+Sync PushNew
+Create Far
+Expunge None
+Remove None
+
+Channel workshopsoft-spam
+Far ":workshopsoft-remote:[Gmail]/Spam"
+Near :workshopsoft-local:Spam
+
+Channel workshopsoft-starred
+Far ":workshopsoft-remote:[Gmail]/Yıldızlı"
+Near :workshopsoft-local:Starred
+
+Channel workshopsoft-labels
+Far :workshopsoft-remote:
+Near :workshopsoft-local:
+Patterns * !INBOX ![Gmail]* !Archive !Sent !Drafts !Trash !Spam !Starred
+Create Near
+
+Group workshopsoft
+Channel workshopsoft-inbox
+Channel workshopsoft-archive
+Channel workshopsoft-sent
+Channel workshopsoft-drafts
+Channel workshopsoft-trash
+Channel workshopsoft-spam
+Channel workshopsoft-starred
+Channel workshopsoft-labels
+
+#############################################################################
+# Quick groups (mailsync --quick)
+#############################################################################
+Group gmail-quick
+Channel gmail-inbox
+Channel gmail-sent
+Channel gmail-drafts
+
+Group workshopsoft-quick
+Channel workshopsoft-inbox
+Channel workshopsoft-sent
+Channel workshopsoft-drafts
+
+Group fingerprint-quick
+Channel fingerprint-inbox
+Channel fingerprint-sent
+Channel fingerprint-drafts

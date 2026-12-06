@@ -11,6 +11,7 @@
 .local/etc/X11/**
 .local/etc/i3
 .local/etc/i3/**
+.local/etc/isyncrc
 .local/etc/polybar
 .local/etc/polybar/**
 .local/etc/rofi
@@ -29,6 +30,10 @@
 .local/etc/qutebrowser/**
 .local/etc/upm
 .local/etc/upm/**
+.local/etc/msmtp
+.local/etc/msmtp/**
+.local/etc/notmuch
+.local/etc/notmuch/**
 .local/etc/mimeapps.list
 .local/etc/user-dirs.conf
 .local/etc/user-dirs.dirs

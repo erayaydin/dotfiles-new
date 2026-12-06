@@ -1,0 +1,48 @@
+# msmtp
+
+defaults
+auth           on
+tls            on
+tls_trust_file /etc/ssl/certs/ca-certificates.crt
+logfile        ~/.local/var/lib/msmtp/msmtp.log
+timeout        30
+
+#############################################################################
+account        proton
+host           127.0.0.1
+port           1025
+from           erayaydinn@protonmail.com
+user           erayaydinn@protonmail.com
+passwordeval   "pass show protonmail.com/erayaydinn/bridge-imap | head -n1"
+tls_starttls   on
+tls_trust_file ~/.local/etc/protonmail/bridge-v3/cert.pem
+auth           plain
+
+#############################################################################
+account        gmail
+host           smtp.gmail.com
+port           587
+tls_starttls   on
+from           erayaydin2016@gmail.com
+user           erayaydin2016@gmail.com
+passwordeval   "pass show gmail.com/erayaydin2016/isync | head -n1"
+
+#############################################################################
+account        fingerprint
+host           smtp.gmail.com
+port           587
+tls_starttls   on
+from           eray.aydin@fingerprint.com
+user           eray.aydin@fingerprint.com
+passwordeval   "pass show fingerprint/gmail/bridge | head -n1"
+
+#############################################################################
+account        workshopsoft
+host           smtp.gmail.com
+port           587
+tls_starttls   on
+from           hello@workshopsoft.io
+user           hello@workshopsoft.io
+passwordeval   "pass show workshopsoft/gmail.com/hello-bridge | head -n1"
+
+account default : proton

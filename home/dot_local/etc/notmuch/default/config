@@ -1,0 +1,21 @@
+# notmuch
+[database]
+path=.local/share/mail
+
+[user]
+name=Eray Aydın
+primary_email=erayaydinn@protonmail.com
+other_email=erayaydin2016@gmail.com;eray.aydin@fingerprint.com;hello@workshopsoft.io;
+
+[new]
+tags=new;
+ignore=.mbsyncstate;.uidvalidity;.mbsyncstate.journal;.mbsyncstate.new;/.*[.](json|lock|journal)$/;
+
+[search]
+exclude_tags=deleted;spam;
+
+[maildir]
+synchronize_flags=true
+
+[index]
+header.List=List-Id

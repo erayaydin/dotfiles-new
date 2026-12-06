@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Tag new mail
+set -euo pipefail
+
+notmuch tag --batch <<'EOF'
+# Account tags (from the Maildir path)
++proton       -- tag:new and path:proton/**
++gmail        -- tag:new and path:gmail/**
++fingerprint  -- tag:new and path:fingerprint/**
++workshopsoft -- tag:new and path:workshopsoft/**
+
+# Folder tags
++inbox  -- tag:new and folder:/INBOX$/
++sent   -- tag:new and folder:/Sent$/
++draft  -- tag:new and folder:/Drafts$/
++spam   -- tag:new and folder:/Spam$/
++deleted -- tag:new and folder:/Trash$/
+
+# Things to filter on
++list     -- tag:new and List:/./
++github   -- tag:new and from:notifications@github.com
++calendar -- tag:new and mimetype:text/calendar
++signed   -- tag:new and mimetype:multipart/signed
++encrypted -- tag:new and mimetype:multipart/encrypted
+
+# Mail I sent is never "unread"
+-unread   -- tag:new and tag:sent
+EOF
+
+# Local rules, untracked
+custom="${XDG_CONFIG_HOME:-$HOME/.config}/notmuch/default/tags"
+if [[ -r $custom ]]; then
+    notmuch tag --batch --input="$custom"
+fi
+
+notmuch tag -new -- tag:new

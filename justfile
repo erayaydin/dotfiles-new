@@ -29,8 +29,8 @@ lint-toml:
     mise x -- taplo fmt --check $(git ls-files '*.toml')
 
 lint-sh:
-    mise x -- shellcheck -x $(git ls-files '*.sh' '*/xinitrc' '*/xprofile')
-    mise x -- shfmt -d $(git ls-files '*.sh' '*/xinitrc' '*/xprofile')
+    mise x -- shellcheck -x $(git ls-files '*.sh' '*/xinitrc' '*/xprofile' '*post-new')
+    mise x -- shfmt -d $(git ls-files '*.sh' '*/xinitrc' '*/xprofile' '*post-new')
 
 lint-just:
     just --fmt --check
