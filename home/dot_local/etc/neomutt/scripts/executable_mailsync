@@ -4,6 +4,7 @@ set -uo pipefail
 
 state="${XDG_STATE_HOME:-$HOME/.local/var/lib}"
 cfg="${XDG_CONFIG_HOME:-$HOME/.config}"
+mail_root="${XDG_DATA_HOME:-$HOME/.local/share}/mail"
 export NOTMUCH_CONFIG="$cfg/notmuch/default/config"
 export MSMTPQ_Q="$state/msmtp/queue" MSMTPQ_LOG="$state/msmtp/queue.log" MSMTPQ_RC=/dev/null
 export EMAIL_CONN_TEST=c EMAIL_QUEUE_QUIET=1
@@ -69,6 +70,8 @@ for a in "${accounts[@]}"; do
     if [[ -z $a ]]; then
         continue
     fi
+    # mbsync creates the folders, not the store root
+    mkdir -p "$mail_root/$a"
     group=$a
     if ((quick)) && grep -q "^Group $a-quick\$" "$isyncrc"; then
         group=$a-quick
@@ -83,7 +86,6 @@ for p in "${pids[@]}"; do
 done
 
 # Local Trash: drop what's uploaded (,U= in the name)
-mail_root="${XDG_DATA_HOME:-$HOME/.local/share}/mail"
 find "$mail_root"/*/Trash/cur "$mail_root"/*/Trash/new -type f -name '*,U=*' -delete 2>/dev/null || true
 
 # 3. Index and tag

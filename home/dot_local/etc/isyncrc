@@ -42,7 +42,7 @@ Channel proton-trash
 Far :proton-remote:Trash
 Near :proton-local:Trash
 Sync PushNew
-Create Far
+Create Both
 Expunge None
 Remove None
 
@@ -97,7 +97,7 @@ Channel gmail-trash
 Far ":gmail-remote:[Gmail]/Trash"
 Near :gmail-local:Trash
 Sync PushNew
-Create Far
+Create Both
 Expunge None
 Remove None
 
@@ -169,7 +169,7 @@ Channel fingerprint-trash
 Far ":fingerprint-remote:[Gmail]/Trash"
 Near :fingerprint-local:Trash
 Sync PushNew
-Create Far
+Create Both
 Expunge None
 Remove None
 
@@ -241,7 +241,7 @@ Channel workshopsoft-trash
 Far ":workshopsoft-remote:[Gmail]/Çöp kutusu"
 Near :workshopsoft-local:Trash
 Sync PushNew
-Create Far
+Create Both
 Expunge None
 Remove None
 
