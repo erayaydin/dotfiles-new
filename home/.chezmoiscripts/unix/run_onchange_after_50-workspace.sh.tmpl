@@ -1,0 +1,44 @@
+#!/bin/sh
+# Clones the workspace repos
+set -eu
+
+failed=""
+
+# checkout PATH REPO [AFTER]
+checkout() {
+    target="$HOME/$1"
+    url="git@github.com:erayaydin/$2.git"
+    if [ -d "$target/.git" ]; then
+        return
+    fi
+    if [ -d "$target" ]; then
+        git -C "$target" init -q
+        git -C "$target" remote add origin "$url"
+        if ! in_place "$target"; then
+            rm -rf "$target/.git"
+            failed="$failed $1"
+            return
+        fi
+    elif ! git clone -q "$url" "$target"; then
+        failed="$failed $1"
+        return
+    fi
+    echo "workspace: $1"
+    if [ -n "${3:-}" ]; then
+        (cd "$target" && sh -c "$3")
+    fi
+}
+
+in_place() {
+    git -C "$1" fetch -q origin &&
+        git -C "$1" remote set-head origin --auto >/dev/null &&
+        git -C "$1" checkout -q --track "$(git -C "$1" rev-parse --abbrev-ref origin/HEAD)"
+}
+{{ range .workspace.repos }}
+checkout {{ .path | squote }} {{ .repo | squote }}{{ with get . "after" }} {{ . | squote }}{{ end }}
+{{- end }}
+
+if [ -n "$failed" ]; then
+    echo "workspace: failed:$failed" >&2
+    exit 1
+fi

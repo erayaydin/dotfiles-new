@@ -1,0 +1,53 @@
+# Clones the workspace repos
+$ErrorActionPreference = 'Stop'
+$failed = @()
+
+function Invoke-InPlace($Target) {
+    git -C $Target fetch -q origin
+    if ($LASTEXITCODE -ne 0) {
+        return $false
+    }
+    git -C $Target remote set-head origin --auto | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        return $false
+    }
+    $branch = git -C $Target rev-parse --abbrev-ref origin/HEAD
+    git -C $Target checkout -q --track $branch
+    return $LASTEXITCODE -eq 0
+}
+
+function Invoke-Checkout($Path, $Repo, $After) {
+    $target = Join-Path $HOME $Path
+    $url = "git@github.com:erayaydin/$Repo.git"
+    if (Test-Path (Join-Path $target '.git')) {
+        return
+    }
+    if (Test-Path $target) {
+        git -C $target init -q
+        git -C $target remote add origin $url
+        if (-not (Invoke-InPlace $target)) {
+            Remove-Item -Recurse -Force (Join-Path $target '.git')
+            $script:failed += $Path
+            return
+        }
+    } else {
+        git clone -q $url $target
+        if ($LASTEXITCODE -ne 0) {
+            $script:failed += $Path
+            return
+        }
+    }
+    Write-Output "workspace: $Path"
+    if ($After) {
+        Push-Location $target
+        pwsh -NoProfile -Command $After
+        Pop-Location
+    }
+}
+{{ range .workspace.repos }}
+Invoke-Checkout {{ .path | squote }} {{ .repo | squote }}{{ with get . "after" }} {{ . | squote }}{{ end }}
+{{- end }}
+
+if ($failed) {
+    throw "workspace: failed: $($failed -join ', ')"
+}

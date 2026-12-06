@@ -1,0 +1,23 @@
+# Repos cloned over SSH into $HOME on every host
+workspace:
+  repos:
+    - path: .local/lib/bin
+      repo: bin
+    - path: .local/etc/nvim
+      repo: lazyvim
+    - path: .local/var/lib/pass
+      repo: pass
+    - path: Code
+      repo: code
+      after: "just setup && just init"
+    - path: Code/Company/Fingerprint
+      repo: code-company-fingerprint
+    - path: Code/Company/WorkshopSoft
+      repo: code-company-workshopsoft
+    - path: Code/Company/CepteMenu
+      repo: code-company-ceptemenu
+    - path: Documents
+      repo: documents
+      after: "git submodule update --init"
+    - path: Pictures
+      repo: pictures
