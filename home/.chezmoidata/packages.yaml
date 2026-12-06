@@ -183,9 +183,6 @@ packages:
       - gotop
       - witr
       - backlog.md
-    mail:
-      - oama-bin
-      - cyrus-sasl-xoauth2-git
     dev:
       - claude-code
       - docker-rootless-extras
