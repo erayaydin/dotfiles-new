@@ -30,7 +30,7 @@ lint-toml:
 
 lint-sh:
     mise x -- shellcheck -x $(git ls-files '*.sh')
-    mise x -- shfmt -d -i 4 -ci $(git ls-files '*.sh')
+    mise x -- shfmt -d $(git ls-files '*.sh')
 
 lint-just:
     just --fmt --check
