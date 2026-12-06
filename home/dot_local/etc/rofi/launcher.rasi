@@ -1,0 +1,143 @@
+/* Catppuccin Mocha, layout from the Nordic theme by undiabler */
+
+* {
+  font: "Eray\-Icomoon 12";
+}
+
+configuration {
+  font: "Eray\-Icomoon 12";
+  line-margin: 10;
+
+  display-ssh:    " ";
+  display-run:    " ";
+  display-drun:   " ";
+  display-window: " ";
+  display-combi:  "";
+  show-icons:     true;
+}
+
+listview {
+  lines: 6;
+  columns: 2;
+}
+
+window {
+  width: 30%;
+}
+
+* {
+  base: #1e1e2e;
+  surface0: #313244;
+  text: #cdd6f4;
+  blue: #89b4fa;
+  lavender: #b4befe;
+
+  foreground:  @blue;
+  backlight:   @text;
+  background-color:  transparent;
+
+  highlight:     underline bold #cdd6f4;
+
+  transparent: rgba(30,30,46,0);
+
+  font: "Eray\-Icomoon 12";
+}
+
+window {
+  location: center;
+  anchor:   center;
+  transparency: "screenshot";
+  padding: 10px;
+  border:  0px;
+  border-radius: 6px;
+
+  background-color: @transparent;
+  spacing: 0;
+  children:  [mainbox];
+  orientation: horizontal;
+}
+
+mainbox {
+  spacing: 0;
+  children: [ inputbar, message, listview ];
+}
+
+message {
+  color: @base;
+  padding: 5;
+  border-color: @foreground;
+  border:  0px 2px 2px 2px;
+  background-color: @blue;
+}
+
+inputbar {
+  color: @text;
+  padding: 11px;
+  background-color: @surface0;
+
+  border: 1px;
+  border-radius:  6px 6px 0px 0px;
+  border-color: @lavender;
+}
+
+entry, prompt, case-indicator {
+  text-font: inherit;
+  text-color:inherit;
+}
+
+prompt {
+  margin: 0px 1em 0em 0em ;
+}
+
+listview {
+  padding: 8px;
+  border-radius: 0px 0px 6px 6px;
+  border-color: @lavender;
+  border: 0px 1px 1px 1px;
+  background-color: rgba(30,30,46,0.9);
+  dynamic: false;
+}
+
+element {
+  padding: 3px;
+  vertical-align: 0.5;
+  border-radius: 4px;
+  background-color: transparent;
+  color: @foreground;
+  text-color: @text;
+}
+
+element selected.normal {
+  background-color: @blue;
+  text-color: @base;
+}
+
+element-text, element-icon {
+  background-color: inherit;
+  text-color:       inherit;
+}
+
+button {
+  padding: 6px;
+  color: @foreground;
+  horizontal-align: 0.5;
+
+  border: 2px 0px 2px 2px;
+  border-radius: 4px 0px 0px 4px;
+  border-color: @foreground;
+}
+
+button selected normal {
+  border: 2px 0px 2px 2px;
+  border-color: @foreground;
+}
+
+textbox {
+  padding: 8px;
+  border-radius: 6px 6px 6px 6px;
+  border-color: @lavender;
+  border: 1px 1px 1px 1px;
+  background-color: rgba(30,30,46,0.9);
+  dynamic: true;
+  text-color: @backlight;
+}

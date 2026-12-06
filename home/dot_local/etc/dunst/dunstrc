@@ -1,0 +1,83 @@
+[global]
+    monitor = 0
+    follow = keyboard
+    width = (280, 380)
+    height = (0, 300)
+    origin = top-right
+    offset = (24, 56)
+    scale = 0
+    notification_limit = 0
+    progress_bar = true
+    progress_bar_height = 8
+    progress_bar_frame_width = 0
+    progress_bar_corner_radius = 4
+    progress_bar_min_width = 150
+    progress_bar_max_width = 340
+    indicate_hidden = yes
+    transparency = 6
+    separator_height = 0
+    gap_size = 8
+    padding = 14
+    horizontal_padding = 16
+    text_icon_padding = 14
+    frame_width = 2
+    frame_color = "#b4befe"
+    separator_color = frame
+    highlight = "#89b4fa, #cba6f7"
+    sort = yes
+    font = FiraCode Nerd Font Propo 11
+    line_height = 2
+    markup = full
+    format = "<span size='small' foreground='#a6adc8'>%a</span>\n<b>%s</b>\n%b"
+    alignment = left
+    vertical_alignment = center
+    show_age_threshold = 60
+    ellipsize = middle
+    ignore_newline = no
+    stack_duplicates = true
+    hide_duplicate_count = false
+    show_indicators = yes
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 48
+    icon_corner_radius = 8
+    enable_recursive_icon_lookup = true
+    icon_theme = "Papirus-Dark, Adwaita"
+    sticky_history = yes
+    history_length = 20
+    dmenu = /usr/bin/rofi -dmenu -p "dunst"
+    browser = /usr/bin/xdg-open
+    always_run_script = true
+    title = Dunst
+    class = Dunst
+    corner_radius = 12
+    ignore_dbusclose = false
+    force_xwayland = false
+    force_xinerama = false
+    mouse_left_click = close_current
+    mouse_middle_click = do_action, close_current
+    mouse_right_click = context
+
+[experimental]
+    per_monitor_dpi = false
+
+[urgency_low]
+    background = "#1e1e2e"
+    foreground = "#cdd6f4"
+    frame_color = "#585b70"
+    highlight = "#7f849c"
+    format = "<span size='small' foreground='#7f849c'>%a</span>\n<b>%s</b>\n%b"
+    timeout = 10
+
+[urgency_normal]
+    background = "#1e1e2e"
+    foreground = "#cdd6f4"
+    timeout = 10
+
+[urgency_critical]
+    background = "#1e1e2e"
+    foreground = "#cdd6f4"
+    frame_color = "#f38ba8"
+    highlight = "#f38ba8, #fab387"
+    format = "<span size='small' foreground='#f38ba8'><b>󰀦  %a</b></span>\n<b>%s</b>\n%b"
+    timeout = 0

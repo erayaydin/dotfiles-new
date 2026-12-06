@@ -9,6 +9,12 @@
 .local/etc/i3/**
 .local/etc/polybar
 .local/etc/polybar/**
+.local/etc/rofi
+.local/etc/rofi/**
+.local/etc/dunst
+.local/etc/dunst/**
+.local/etc/picom
+.local/etc/picom/**
 .local/etc/sh/interactive.d/80-screens.sh
 {{ end }}
 
