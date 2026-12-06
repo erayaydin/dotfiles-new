@@ -6,6 +6,7 @@
 .chezmoiscripts/darwin/**
 .local/lib/dotfiles
 .local/lib/dotfiles/**
+.local/etc/sh/profile.d/15-homebrew.sh
 Library
 Library/**
 {{ end }}
