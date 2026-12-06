@@ -42,6 +42,8 @@ Documents/**
 .chezmoiscripts/unix/**
 .local/etc/environment.d
 .local/etc/environment.d/**
+.local/etc/ranger
+.local/etc/ranger/**
 .local/etc/sh
 .local/etc/sh/**
 .local/etc/tmux
