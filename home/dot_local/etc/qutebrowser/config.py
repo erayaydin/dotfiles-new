@@ -23,3 +23,7 @@ config.set('colors.webpage.preferred_color_scheme', 'dark')
 
 # Theme
 config.source('themes/catppuccin-mocha.py')
+
+# Private settings
+if (config.configdir / 'private.py').exists():
+    config.source('private.py')
