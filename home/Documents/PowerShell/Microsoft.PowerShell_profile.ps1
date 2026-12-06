@@ -34,6 +34,9 @@ Import-Module PSFzf
 Set-PsFzfOption -PSReadlineChordReverseHistory 'Ctrl+r'
 Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t'
 
+# mise
+(& mise activate pwsh) | Out-String | Invoke-Expression
+
 # Completion
 Import-Module posh-git
 Import-Module posh-docker
