@@ -1,0 +1,43 @@
+# Interactive zsh
+emulate sh -c '. "$XDG_CONFIG_HOME/sh/interactive.sh"'
+
+mkdir -p "$XDG_STATE_HOME/zsh" "$XDG_CACHE_HOME/zsh"
+
+# History
+HISTFILE="$XDG_STATE_HOME/zsh/history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt EXTENDED_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
+
+setopt AUTO_CD INTERACTIVE_COMMENTS
+
+bindkey -e
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+
+# Plugins
+{{- if eq .chezmoi.os "darwin" }}
+plugins=/opt/homebrew/share
+fpath=("$plugins/zsh-completions" $fpath)
+{{- else }}
+plugins=/usr/share/zsh/plugins
+{{- end }}
+
+# Completion
+autoload -Uz compinit
+compinit -d "$XDG_CACHE_HOME/zsh/zcompdump-$ZSH_VERSION"
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' cache-path "$XDG_CACHE_HOME/zsh/zcompcache"
+
+# fzf
+source <(fzf --zsh)
+
+source "$plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
+source "$plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+unset plugins
