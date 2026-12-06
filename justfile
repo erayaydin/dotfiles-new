@@ -20,7 +20,7 @@ render file *args:
     @just sb execute-template "${@:2}" < "{{ file }}"
 
 # lint all
-lint: lint-yaml lint-toml lint-sh lint-just secrets
+lint: lint-yaml lint-toml lint-sh lint-just lint-actions secrets
 
 lint-yaml:
     mise x -- yamllint -s $(git ls-files '*.yml' '*.yaml')
@@ -34,6 +34,9 @@ lint-sh:
 
 lint-just:
     just --fmt --check
+
+lint-actions:
+    mise x -- jactionlint
 
 secrets:
     mise x -- gitleaks git --redact --no-banner
