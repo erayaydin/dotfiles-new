@@ -1,5 +1,9 @@
 {{ if not (and (eq .chezmoi.os "linux") (eq (dig "osRelease" "id" "" .chezmoi) "arch")) }}
 .chezmoiscripts/arch/**
+.local/etc/pacman
+.local/etc/pacman/**
+.local/etc/yay
+.local/etc/yay/**
 {{ end }}
 
 {{ if ne .chezmoi.os "linux" }}
