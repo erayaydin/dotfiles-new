@@ -2,13 +2,10 @@
 .chezmoiscripts/arch/**
 {{ end }}
 
-{{ if ne .chezmoi.os "linux" }}
-.local/etc/environment.d
-.local/etc/environment.d/**
-{{ end }}
-
 {{ if ne .chezmoi.os "darwin" }}
 .chezmoiscripts/darwin/**
+.local/lib/dotfiles
+.local/lib/dotfiles/**
 Library
 Library/**
 {{ end }}
@@ -17,4 +14,6 @@ Library/**
 .chezmoiscripts/windows/**
 {{ else }}
 .chezmoiscripts/unix/**
+.local/etc/environment.d
+.local/etc/environment.d/**
 {{ end }}
