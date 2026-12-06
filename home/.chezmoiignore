@@ -15,6 +15,8 @@
 .local/etc/dunst/**
 .local/etc/picom
 .local/etc/picom/**
+.local/etc/gtk-3.0
+.local/etc/gtk-3.0/**
 .local/etc/sh/interactive.d/80-screens.sh
 {{ end }}
 
