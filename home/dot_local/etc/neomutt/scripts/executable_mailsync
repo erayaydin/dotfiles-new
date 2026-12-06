@@ -50,6 +50,23 @@ if [[ ${#accounts[@]} -eq 0 ]]; then
     accounts=(proton gmail fingerprint workshopsoft)
 fi
 
+bridge_up() {
+    (exec 3<>/dev/tcp/127.0.0.1/1143) 2>/dev/null
+}
+
+# Bridge starts on demand: its vault key is in pass, so unlock gpg first
+start_bridge() {
+    local passcmd
+    passcmd=$(sed -n '/^IMAPAccount proton$/,/^$/s/^PassCmd "\(.*\)"$/\1/p' "$cfg/isyncrc")
+    if ! bash -o pipefail -c "$passcmd" >/dev/null; then
+        return 1
+    fi
+    systemctl --user start protonmail-bridge.service
+    # The port opens before the account is loaded
+    sleep 15
+    bridge_up
+}
+
 # Proton: needs Bridge and its cert, else mbsync rejects the whole config
 isyncrc="$cfg/isyncrc"
 if [[ ! -r $cfg/protonmail/bridge-v3/cert.pem ]]; then
@@ -58,8 +75,8 @@ if [[ ! -r $cfg/protonmail/bridge-v3/cert.pem ]]; then
     sed '/^# BEGIN proton/,/^# END proton/d' "$cfg/isyncrc" >"$isyncrc"
     accounts=("${accounts[@]/proton/}")
     echo "mailsync: no Bridge cert yet, skipping proton"
-elif ! (exec 3<>/dev/tcp/127.0.0.1/1143) 2>/dev/null; then
-    echo "mailsync: Proton Bridge not running, skipping proton"
+elif [[ " ${accounts[*]} " == *" proton "* ]] && ! bridge_up && ! start_bridge; then
+    echo "mailsync: Proton Bridge didn't start, skipping proton"
     accounts=("${accounts[@]/proton/}")
 fi
 
