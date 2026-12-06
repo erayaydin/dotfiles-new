@@ -1,0 +1,31 @@
+{{- $h := includeTemplate "host" . | fromJson -}}
+{{- $apps := list -}}
+{{- range $set := $h.sets -}}
+{{-   $apps = concat $apps (dig $set list $.packages.scoop) -}}
+{{- end -}}
+# Installs the package sets of this host.
+# Re-runs whenever the rendered list changes.
+$ErrorActionPreference = 'Stop'
+
+$env:SCOOP = [Environment]::GetEnvironmentVariable('SCOOP', 'User')
+$env:PATH = "$env:SCOOP\shims;$env:PATH"
+
+$buckets = [ordered]@{
+{{- range $name, $url := index .packages "scoop-buckets" }}
+    {{ $name | squote }} = {{ $url | squote }}
+{{- end }}
+}
+$apps = @(
+{{- range $apps | uniq | sortAlpha }}
+    {{ . | squote }}
+{{- end }}
+)
+
+$haveBuckets = @(scoop bucket list | ForEach-Object Name)
+foreach ($b in $buckets.Keys) {
+    if ($b -notin $haveBuckets) { scoop bucket add $b $buckets[$b] }
+}
+
+$installed = @(scoop list 6>$null | ForEach-Object Name)
+$missing = @($apps | Where-Object { $_ -notin $installed })
+if ($missing.Count) { scoop install @missing }
