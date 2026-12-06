@@ -1,0 +1,10 @@
+[Unit]
+Description=Sync mail (mbsync + notmuch + msmtp queue)
+After=network-online.target protonmail-bridge.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/etc/neomutt/scripts/mailsync
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=15min

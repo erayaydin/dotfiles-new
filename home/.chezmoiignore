@@ -37,6 +37,8 @@
 .local/etc/notmuch
 .local/etc/notmuch/**
 .local/etc/mimeapps.list
+.local/etc/systemd
+.local/etc/systemd/**
 .local/etc/user-dirs.conf
 .local/etc/user-dirs.dirs
 .local/etc/sh/interactive.d/80-screens.sh
