@@ -105,7 +105,6 @@ packages:
       - make
       - cmake
       - terraform
-      - wireguard-tools
       - rustup
       - lldb
       - doxygen
