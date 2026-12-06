@@ -39,6 +39,8 @@ Documents/**
 .local/etc/environment.d/**
 .local/etc/sh
 .local/etc/sh/**
+.local/etc/tmux
+.local/etc/tmux/**
 .local/etc/zsh
 .local/etc/zsh/**
 {{ end }}
