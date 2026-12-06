@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# mailsync [--quick] [account...]: outbox, mbsync, notmuch
+set -uo pipefail
+
+state="${XDG_STATE_HOME:-$HOME/.local/var/lib}"
+cfg="${XDG_CONFIG_HOME:-$HOME/.config}"
+export NOTMUCH_CONFIG="$cfg/notmuch/default/config"
+export MSMTPQ_Q="$state/msmtp/queue" MSMTPQ_LOG="$state/msmtp/queue.log" MSMTPQ_RC=/dev/null
+export EMAIL_CONN_TEST=c EMAIL_QUEUE_QUIET=1
+mkdir -p "$state/mbsync"
+
+# Single instance
+exec 9>"$state/mbsync/mailsync.lock"
+if ! flock -n 9; then
+    echo "mailsync: already running"
+    exit 0
+fi
+
+# Sync switch (mail-toggle): off means no network, no passwords
+if [[ ${MAILSYNC_FORCE:-0} != 1 ]] && ! systemctl --user is-active --quiet mailsync.timer; then
+    echo "mailsync: sync is OFF (mail-toggle on, or MAILSYNC_FORCE=1), only re-indexing local mail"
+    notmuch new --quiet
+    exit 0
+fi
+
+# Offline
+if ! timeout 5 bash -c 'exec 3<>/dev/tcp/imap.gmail.com/993' 2>/dev/null; then
+    echo "mailsync: offline, skipping"
+    exit 0
+fi
+
+# 1. Outbox (--q-mgmt must be argv[1])
+if compgen -G "$MSMTPQ_Q/*.mail" >/dev/null; then
+    /usr/share/doc/msmtp/msmtpq/msmtpq --q-mgmt -r >/dev/null 2>&1 || true
+fi
+
+# 2. Unified-view actions, then sync
+if ! "$(dirname "$0")/notmuch-apply"; then
+    echo "mailsync: notmuch-apply failed"
+fi
+
+quick=0
+if [[ ${1:-} == --quick ]]; then
+    quick=1
+    shift
+fi
+accounts=("$@")
+if [[ ${#accounts[@]} -eq 0 ]]; then
+    accounts=(proton gmail fingerprint workshopsoft)
+fi
+
+# Proton: needs Bridge and its cert, else mbsync rejects the whole config
+isyncrc="$cfg/isyncrc"
+if [[ ! -r $cfg/protonmail/bridge-v3/cert.pem ]]; then
+    isyncrc=$(mktemp)
+    trap 'rm -f "$isyncrc"' EXIT
+    sed '/^# BEGIN proton/,/^# END proton/d' "$cfg/isyncrc" >"$isyncrc"
+    accounts=("${accounts[@]/proton/}")
+    echo "mailsync: no Bridge cert yet, skipping proton"
+elif ! (exec 3<>/dev/tcp/127.0.0.1/1143) 2>/dev/null; then
+    echo "mailsync: Proton Bridge not running, skipping proton"
+    accounts=("${accounts[@]/proton/}")
+fi
+
+# One mbsync per account (one IMAP login each), accounts in parallel
+rc=0
+pids=()
+for a in "${accounts[@]}"; do
+    if [[ -z $a ]]; then
+        continue
+    fi
+    group=$a
+    if ((quick)) && grep -q "^Group $a-quick\$" "$isyncrc"; then
+        group=$a-quick
+    fi
+    mbsync -c "$isyncrc" -q "$group" &
+    pids+=("$!")
+done
+for p in "${pids[@]}"; do
+    if ! wait "$p"; then
+        rc=1
+    fi
+done
+
+# Local Trash: drop what's uploaded (,U= in the name)
+mail_root="${XDG_DATA_HOME:-$HOME/.local/share}/mail"
+find "$mail_root"/*/Trash/cur "$mail_root"/*/Trash/new -type f -name '*,U=*' -delete 2>/dev/null || true
+
+# 3. Index and tag
+notmuch new --quiet
+
+# 4. Notify (by notmuch revision; synced mail can be old-dated)
+if command -v notify-send >/dev/null; then
+    stamp="$state/mbsync/last-notify-rev"
+    rev=$(notmuch count --lastmod '*' | cut -f3)
+    # First run: no backlog
+    since=$rev
+    if [[ -r $stamp ]]; then
+        since=$(cat "$stamp")
+    fi
+    echo "$rev" >"$stamp"
+    q="tag:inbox and tag:unread and not tag:sent and lastmod:$((since + 1))..$rev"
+    n=$(notmuch count "$q")
+    if ((n > 0)); then
+        notify-send -a neomutt -i mail-unread "$n new mail" \
+            "$(notmuch search --format=text --output=summary --limit=5 "$q" | cut -d']' -f2- | cut -c1-80)"
+    fi
+fi
+
+exit $rc

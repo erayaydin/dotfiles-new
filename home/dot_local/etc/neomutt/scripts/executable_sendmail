@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# neomutt $sendmail: send online, queue offline (msmtpq)
+set -uo pipefail
+
+state="${XDG_STATE_HOME:-$HOME/.local/var/lib}"
+cfg="${XDG_CONFIG_HOME:-$HOME/.config}"
+msmtp_cfg="$cfg/msmtp/config"
+
+tmp=$(mktemp) || exit 75
+trap 'rm -f "$tmp"' EXIT
+cat >"$tmp"
+
+# Control characters in headers (a stray Esc): Proton rejects them
+if sed '/^$/q' "$tmp" | grep -q -P '[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]'; then
+    bad=$(sed '/^$/q' "$tmp" | grep -P '[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]' | cut -d: -f1 | sort -u | paste -sd, -)
+    echo "sendmail: header(s) [$bad] contain invisible control characters (stray Esc?). Edit them in the compose screen and send again." >&2
+    exit 65
+fi
+
+online() {
+    timeout 5 bash -c 'exec 3<>/dev/tcp/imap.gmail.com/993' 2>/dev/null
+}
+
+sync_on() {
+    systemctl --user is-active --quiet mailsync.timer
+}
+
+# Online: errors go back to neomutt, nothing is queued
+if sync_on && online; then
+    exec msmtp -C "$msmtp_cfg" "$@" <"$tmp"
+fi
+
+# Offline or sync off: queue, sent by mailsync
+export MSMTPQ_Q="$state/msmtp/queue" MSMTPQ_LOG="$state/msmtp/queue.log" MSMTPQ_RC=/dev/null
+export EMAIL_CONN_TEST=q EMAIL_QUEUE_QUIET=1
+/usr/share/doc/msmtp/msmtpq/msmtpq -C "$msmtp_cfg" "$@" <"$tmp"
+echo "sendmail: queued (offline or mail sync OFF), sent on the next sync" >&2
+exit 0

@@ -1,0 +1,21 @@
+# Gmail
+set from         = "erayaydin2016@gmail.com"
+set realname     = "Eray Aydın"
+set signature    = "$my_cfg/signatures/personal"
+set postponed    = "+gmail/Drafts"
+set trash        = "+gmail/Trash"
+
+# PGP
+set pgp_default_key = "B74642495027825F59B521201ADCAE732A0FC5A8"
+set pgp_sign_as     = "B74642495027825F59B521201ADCAE732A0FC5A8"
+set crypt_autosign  = yes
+set crypt_replysign = yes
+set crypt_replysignencrypted = yes
+set crypt_replyencrypt = yes
+set crypt_opportunistic_encrypt = yes
+unmy_hdr Attach
+my_hdr Attach: `~/.local/etc/neomutt/scripts/pubkey B74642495027825F59B521201ADCAE732A0FC5A8 erayaydin2016@gmail.com`
+
+# a = archive (removes the INBOX label)
+macro index,pager a "<enter-command>unset trash<enter><delete-message><sync-mailbox><enter-command>set trash=+gmail/Trash<enter>" "archive (remove label)"
+bind  index,pager d delete-message

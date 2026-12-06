@@ -32,6 +32,8 @@
 .local/etc/upm/**
 .local/etc/msmtp
 .local/etc/msmtp/**
+.local/etc/neomutt
+.local/etc/neomutt/**
 .local/etc/notmuch
 .local/etc/notmuch/**
 .local/etc/mimeapps.list

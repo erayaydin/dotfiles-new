@@ -1,0 +1,30 @@
+# PGP (GPGME, PGP/MIME; README "PGP policy")
+
+set crypt_use_gpgme                = yes
+set crypt_use_pka                  = no
+set pgp_mime_auto                  = no       # don't fall back to inline
+set pgp_auto_decode                = yes
+set pgp_self_encrypt               = yes
+set pgp_check_gpg_decrypt_status_fd = yes
+set pgp_long_ids                   = yes
+set pgp_timeout                    = 3600
+
+set crypt_autosign                 = no       # turned on per account
+set crypt_replysign                = yes
+set crypt_replysignencrypted       = yes
+set crypt_replyencrypt             = yes
+set crypt_opportunistic_encrypt    = yes
+set crypt_opportunistic_encrypt_strong_keys = yes
+set crypt_protected_headers_write  = yes
+set crypt_protected_headers_read   = yes
+set crypt_protected_headers_save   = yes
+set crypt_protected_headers_subject = "..."
+set crypt_verify_sig               = yes
+set crypt_timestamp                = yes
+
+# Own Proton address: Proton's key, not 1ADC…
+crypt-hook erayaydinn@protonmail.com 84312DF9ADD0F165F2B604C67184F5E26C7D3BD4
+
+# Attached .asc keys as application/pgp-keys
+set mime_type_query_command = "~/.local/etc/neomutt/scripts/mimetype %s"
+set mime_type_query_first   = yes

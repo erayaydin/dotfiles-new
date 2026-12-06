@@ -1,0 +1,99 @@
+# Movement
+# g is a prefix (gg, gi, gu…)
+bind index,pager            g     noop
+bind index                  gg    first-entry
+bind index                  G     last-entry
+bind pager                  gg    top
+bind pager                  G     bottom
+bind index,pager            j     next-entry
+bind index,pager            k     previous-entry
+bind pager                  <down> next-line
+bind pager                  <up>   previous-line
+bind index,pager            \Cd   half-down
+bind index,pager            \Cu   half-up
+bind index                  <space> collapse-thread
+bind index                  l     display-message
+bind index                  <return> display-message
+bind pager,attach           h     exit
+bind attach                 l     view-attach
+bind index                  R     group-reply
+# Drafts
+bind index                  \er   recall-message
+bind index,pager            r     reply
+bind index,pager            L     list-reply
+bind index,pager            @     compose-to-sender
+# Delete/undelete by pattern
+bind index                  D     delete-pattern
+bind index                  U     undelete-pattern
+
+# Bulk, from the current message (README "Bulk")
+macro index Xf "<enter-command>set my_pd=\$pipe_decode<enter><enter-command>unset pipe_decode<enter><pipe-message>~/.local/etc/neomutt/scripts/bulkpattern from tag<enter><enter-command>set pipe_decode=\$my_pd<enter><enter-command>source ~/.local/var/cache/neomutt/bulk.muttrc<enter><F35>"     "tag all from this sender"
+macro index Xs "<enter-command>set my_pd=\$pipe_decode<enter><enter-command>unset pipe_decode<enter><pipe-message>~/.local/etc/neomutt/scripts/bulkpattern subject tag<enter><enter-command>set pipe_decode=\$my_pd<enter><enter-command>source ~/.local/var/cache/neomutt/bulk.muttrc<enter><F35>"  "tag all with this subject"
+macro index XF "<enter-command>set my_pd=\$pipe_decode<enter><enter-command>unset pipe_decode<enter><pipe-message>~/.local/etc/neomutt/scripts/bulkpattern from delete<enter><enter-command>set pipe_decode=\$my_pd<enter><enter-command>source ~/.local/var/cache/neomutt/bulk.muttrc<enter><F35>"  "delete all from this sender"
+macro index XS "<enter-command>set my_pd=\$pipe_decode<enter><enter-command>unset pipe_decode<enter><pipe-message>~/.local/etc/neomutt/scripts/bulkpattern subject delete<enter><enter-command>set pipe_decode=\$my_pd<enter><enter-command>source ~/.local/var/cache/neomutt/bulk.muttrc<enter><F35>" "delete all with this subject"
+macro index Xl "<enter-command>set my_pd=\$pipe_decode<enter><enter-command>unset pipe_decode<enter><pipe-message>~/.local/etc/neomutt/scripts/bulkpattern from limit<enter><enter-command>set pipe_decode=\$my_pd<enter><enter-command>source ~/.local/var/cache/neomutt/bulk.muttrc<enter><F35>"    "show only this sender"
+macro index XL "<enter-command>set my_pd=\$pipe_decode<enter><enter-command>unset pipe_decode<enter><pipe-message>~/.local/etc/neomutt/scripts/bulkpattern subject limit<enter><enter-command>set pipe_decode=\$my_pd<enter><enter-command>source ~/.local/var/cache/neomutt/bulk.muttrc<enter><F35>" "show only this subject"
+macro pager Xf "<exit>Xf" "tag all from this sender"
+macro pager Xs "<exit>Xs" "tag all with this subject"
+macro pager XF "<exit>XF" "delete all from this sender"
+macro pager XS "<exit>XS" "delete all with this subject"
+macro pager Xl "<exit>Xl" "show only this sender"
+macro pager XL "<exit>XL" "show only this subject"
+
+# Sidebar
+bind index,pager            \Ck   sidebar-prev
+bind index,pager            \Cj   sidebar-next
+bind index,pager            \Co   sidebar-open
+bind index,pager            B     sidebar-toggle-visible
+bind index,pager            \Cn   sidebar-next-new
+
+# Accounts (F1-F4) + jumps
+macro index,pager <f1> "<change-folder>+proton/INBOX<enter>"       "Proton"
+macro index,pager <f2> "<change-folder>+gmail/INBOX<enter>"        "Gmail"
+macro index,pager <f3> "<change-folder>+fingerprint/INBOX<enter>"  "Fingerprint"
+macro index,pager <f4> "<change-folder>+workshopsoft/INBOX<enter>" "Workshopsoft"
+macro index,pager gi   "<change-vfolder>Inbox<enter>"   "go: unified inbox"
+macro index,pager gu   "<change-vfolder>Unread<enter>"  "go: unread"
+macro index,pager gf   "<change-vfolder>Flagged<enter>" "go: flagged"
+macro index,pager gs   "<change-vfolder>Sent<enter>"    "go: sent"
+macro index,pager gl   "<change-vfolder>Lists<enter>"   "go: lists"
+macro index,pager gh   "<change-vfolder>GitHub<enter>"  "go: github"
+
+# Search: \ notmuch, / limit, = all
+bind  index                 \\    vfolder-from-query
+bind  index                 /     limit
+macro index                 =     "<limit>all<enter>"                 "show all"
+macro index                 Zu    "<limit>~U<enter>"                  "only unread"
+macro index                 Zf    "<limit>~F<enter>"                  "only flagged"
+macro index                 Za    "<limit>~X 1-<enter>"               "only with attachments"
+macro index                 Zt    "<limit>~d<1d<enter>"               "only today"
+macro index                 Zs    "<limit>~f "                        "only from ..."
+# Whole thread
+bind  index,pager           +     entire-thread
+
+# notmuch tags
+bind  index,pager           t     modify-labels
+macro index,pager           S     "<modify-labels-then-hide>+spam -inbox<enter>" "mark spam"
+
+# Actions
+# a (archive): per account
+bind  index,pager           s     save-message
+bind  index,pager           f     forward-message
+bind  index,pager           F     flag-message
+bind  index                 N     toggle-new
+macro index,pager           M     "<tag-prefix><clear-flag>N<sync-mailbox>" "mark read"
+macro index               \Cr   "<tag-pattern>~U<enter><tag-prefix><clear-flag>N<untag-pattern>.<enter>" "mark all read"
+
+# Sync: $ quick, F5 full
+macro index,pager $    "<sync-mailbox><shell-escape>~/.local/etc/neomutt/scripts/mailsync --quick<enter>" "quick sync"
+macro index,pager <f5> "<sync-mailbox><shell-escape>~/.local/etc/neomutt/scripts/mailsync<enter>" "full sync"
+
+# URLs and HTML
+macro index,pager \Cb "<pipe-message>urlscan<enter>"          "open URLs"
+macro attach,compose \Cb "<pipe-entry>urlscan<enter>"         "open URLs"
+macro attach      O   "<save-entry><kill-line>/tmp/<enter>y<shell-escape>xdg-open /tmp/" "open externally"
+macro index,pager V   "<view-attachments><search>html<enter><view-mailcap><exit>" "open HTML in browser"
+
+# Compose
+bind compose p pgp-menu
+bind editor <Tab> complete-query

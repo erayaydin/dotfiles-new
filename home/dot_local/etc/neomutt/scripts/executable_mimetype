@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# MIME type of an attachment ($mime_type_query_command)
+case "$1" in
+    *publickey*.asc | *.pubkey.asc) echo application/pgp-keys ;;
+    *) file --mime-type -b -- "$1" ;;
+esac

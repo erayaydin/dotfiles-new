@@ -4,4 +4,7 @@ useDefault = true
 [[allowlists]]
 description = "public PGP key fingerprints"
 regexTarget = "line"
-regexes = ['''signingkey = [0-9A-F]{40}$''']
+regexes = [
+  '''signingkey = [0-9A-F]{40}$''',
+  '''pgp_(default_key|sign_as) += "[0-9A-F]{40}"$''',
+]

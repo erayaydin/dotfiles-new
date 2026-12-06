@@ -1,0 +1,3 @@
+# Unified views: actions become tags (scripts/notmuch-apply)
+macro index,pager a "<modify-labels-then-hide>+archive -inbox -unread<enter>" "archive (applied on sync)"
+macro index,pager d "<modify-labels-then-hide>+trash -inbox<enter>"           "delete (applied on sync)"

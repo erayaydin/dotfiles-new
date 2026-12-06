@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# pubkey <key-id> <address>: export the key, print its path (for Attach:)
+set -euo pipefail
+
+key="$1" addr="$2"
+dir="${XDG_CACHE_HOME:-$HOME/.cache}/neomutt/pubkeys"
+mkdir -p "$dir"
+
+fpr=$(gpg --with-colons --fingerprint "$key" 2>/dev/null | awk -F: '/^fpr/{print $10; exit}')
+if [[ -z $fpr ]]; then
+    echo "pubkey: no key $key" >&2
+    exit 1
+fi
+out="$dir/publickey-$addr-0x${fpr: -16}.asc"
+
+# Minimal export: this address' uid only, refreshed daily
+if [[ ! -s $out || $(find "$out" -mtime +1 2>/dev/null) ]]; then
+    gpg --armor --export-options export-minimal,export-clean \
+        --export-filter keep-uid="mbox = $addr" --export "$fpr" >"$out.tmp"
+    mv "$out.tmp" "$out"
+fi
+printf '%s' "$out"

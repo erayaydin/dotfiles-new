@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Unified-view tags to Maildir moves (run by mailsync before mbsync)
+#   tag:archive  Gmail/Workspace: drop the INBOX copy; Proton: move it to Archive
+#   tag:trash    move one copy to <account>/Trash
+set -euo pipefail
+
+export NOTMUCH_CONFIG="${NOTMUCH_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/notmuch/default/config}"
+root=$(notmuch config get database.path)
+
+# Drop ,U=<uid>, or mbsync thinks the file is on the server already
+move_to() {
+    local f=$1 dest=$2 name
+    name=$(basename "$f" | sed -E 's/,U=[0-9]+//')
+    mkdir -p "$dest"/{cur,new,tmp}
+    mv -n -- "$f" "$dest/cur/$name"
+}
+
+account_of() {
+    local p=${1#"$root"/}
+    printf '%s' "${p%%/*}"
+}
+
+# Archive
+notmuch search --output=files 'tag:archive and folder:/INBOX$/' | while IFS= read -r f; do
+    if [[ ! -e $f ]]; then
+        continue
+    fi
+    acct=$(account_of "$f")
+    case $acct in
+        proton) move_to "$f" "$root/proton/Archive" ;;
+        *) rm -f -- "$f" ;;
+    esac
+done
+notmuch tag -archive -inbox -- tag:archive
+
+# Trash: one non-Trash copy per message, INBOX first
+notmuch search --output=messages 'tag:trash and not folder:/Trash$/' | while IFS= read -r id; do
+    f=$(notmuch search --output=files "$id and folder:/INBOX$/" | head -n1)
+    if [[ -z $f ]]; then
+        f=$(notmuch search --output=files "$id and not folder:/Trash$/" | head -n1)
+    fi
+    if [[ -z $f || ! -e $f ]]; then
+        continue
+    fi
+    move_to "$f" "$root/$(account_of "$f")/Trash"
+done
+notmuch tag -trash +deleted -inbox -- tag:trash
+
+notmuch new --quiet --no-hooks

@@ -1,0 +1,20 @@
+# Proton (Bridge)
+set from         = "erayaydinn@protonmail.com"
+set realname     = "Eray Aydın"
+set signature    = "$my_cfg/signatures/personal"
+set postponed    = "+proton/Drafts"
+set trash        = "+proton/Trash"
+
+# PGP: done by Proton, not neomutt (README "PGP policy")
+set pgp_default_key = ""
+set pgp_sign_as     = ""
+set crypt_autosign  = no
+set crypt_replysign = no
+set crypt_replysignencrypted = no
+set crypt_replyencrypt = no
+set crypt_opportunistic_encrypt = no
+unmy_hdr Attach
+
+# a = archive
+macro index,pager a "<save-message>+proton/Archive<enter>" "archive"
+bind  index,pager d delete-message

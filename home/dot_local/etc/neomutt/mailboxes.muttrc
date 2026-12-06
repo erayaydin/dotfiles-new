@@ -1,0 +1,16 @@
+# Sidebar: notmuch views
+
+virtual-mailboxes \
+  "Inbox"          "notmuch://?query=tag:inbox" \
+  "Unread"         "notmuch://?query=tag:unread and not tag:list" \
+  "Flagged"        "notmuch://?query=tag:flagged" \
+  "Sent"           "notmuch://?query=tag:sent" \
+  "Lists"          "notmuch://?query=tag:list and tag:unread" \
+  "GitHub"         "notmuch://?query=tag:github and tag:unread" \
+  "Invites"        "notmuch://?query=tag:calendar and date:-30d.." \
+  "Encrypted"      "notmuch://?query=tag:encrypted"
+# Accounts
+mailboxes `~/.local/etc/neomutt/scripts/sidebar-folders proton "─ Proton" Folders Labels`
+mailboxes `~/.local/etc/neomutt/scripts/sidebar-folders gmail "─ Gmail"`
+mailboxes `~/.local/etc/neomutt/scripts/sidebar-folders fingerprint "─ Fingerprint"`
+mailboxes `~/.local/etc/neomutt/scripts/sidebar-folders workshopsoft "─ Workshopsoft"`

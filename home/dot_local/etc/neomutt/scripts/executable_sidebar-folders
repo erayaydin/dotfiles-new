@@ -1,0 +1,40 @@
+#!/bin/sh
+# sidebar-folders <account> <header-label> [custom-subdir...]
+# One account's sidebar as `mailboxes` arguments, indented here
+acct=$1
+header=$2
+shift 2
+root="$HOME/.local/share/mail/$acct"
+std='Starred Sent Drafts Archive Spam Trash'
+
+printf -- '-label "%s" "+%s/INBOX" ' "$header" "$acct"
+for f in $std; do
+    if [ -d "$root/$f/cur" ]; then
+        printf -- '-label "  %s" "+%s/%s" ' "$f" "$acct" "$f"
+    fi
+done
+
+if [ ! -d "$root" ]; then
+    exit 0
+fi
+if [ $# -eq 0 ]; then
+    set -- .
+fi
+for sub in "$@"; do
+    if [ ! -d "$root/$sub" ]; then
+        continue
+    fi
+    (cd "$root/$sub" && find . -mindepth 2 -type d -name cur -printf '%h\n') |
+        sed 's|^\./||' | LC_ALL=C sort |
+        grep -vE '^(INBOX|Archive|Sent|Drafts|Spam|Starred|Trash)$' |
+        while IFS= read -r p; do
+            depth=$(printf '%s' "$p" | tr -cd '/' | wc -c)
+            pad=$(printf '%*s' $((depth * 2 + 2)) '')
+            if [ "$sub" = . ]; then
+                path="+$acct/$p"
+            else
+                path="+$acct/$sub/$p"
+            fi
+            printf -- '-label "%s%s" "%s" ' "$pad" "${p##*/}" "$path"
+        done
+done

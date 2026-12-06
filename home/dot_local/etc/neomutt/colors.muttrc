@@ -1,0 +1,105 @@
+# Nord for neomutt (truecolor). https://www.nordtheme.com/docs/colors-and-palettes
+# Polar Night  nord0 #2e3440  nord1 #3b4252  nord2 #434c5e  nord3 #4c566a  (nord3+ #616e88)
+# Snow Storm   nord4 #d8dee9  nord5 #e5e9f0  nord6 #eceff4
+# Frost        nord7 #8fbcbb  nord8 #88c0d0  nord9 #81a1c1  nord10 #5e81ac
+# Aurora       red #bf616a  orange #d08770  yellow #ebcb8b  green #a3be8c  purple #b48ead
+set color_directcolor = yes
+
+color normal            #d8dee9 default
+color error             #bf616a default
+color warning           #ebcb8b default
+color message           #88c0d0 default
+color prompt            #88c0d0 default
+color status            #d8dee9 #3b4252
+color indicator         #eceff4 #434c5e
+color tree              #4c566a default
+color markers           #4c566a default
+color tilde             #3b4252 default
+color search            #2e3440 #ebcb8b
+color options           #88c0d0 default
+
+# Status bar accents
+color status            #88c0d0 #3b4252 "[0-9]+ unread"
+color status            #ebcb8b #3b4252 "[0-9]+ tagged"
+color status            #bf616a #3b4252 "[0-9]+ deleted"
+
+# Sidebar
+color sidebar_divider    #3b4252 default
+color sidebar_ordinary   #81a1c1 default
+color sidebar_highlight  #eceff4 #434c5e
+color sidebar_indicator  #2e3440 #88c0d0
+color sidebar_new        #ebcb8b default
+color sidebar_unread     #e5e9f0 default
+color sidebar_flagged    #d08770 default
+color sidebar_spool_file #8fbcbb default
+color sidebar_background default default
+
+# Index
+color index             #d8dee9 default "~A"
+color index_date        #616e88 default
+color index_author      #81a1c1 default "~A"
+color index_subject     #d8dee9 default "~A"
+color index_number      #4c566a default
+color index_size        #4c566a default
+color index_tags        #8fbcbb default
+color index_tag         #8fbcbb default ".*"
+color index_flags       #4c566a default "~A"
+color index             #616e88 default "~R"                 # read: dimmer
+color index_author      #616e88 default "~R"
+color index_subject     #616e88 default "~R"
+color index             #eceff4 default "~U"                 # unread: bright
+color index_author      bold #88c0d0 default "~U"
+color index_subject     bold #eceff4 default "~U"
+color index_flags       #ebcb8b default "~U"
+color index_flags       #d08770 default "~F"
+color index             #d08770 default "~F"                 # flagged
+color index             #b48ead default "~P"                 # from me
+color index_author      #b48ead default "~P"
+color index             #2e3440 #8fbcbb "~T"                 # tagged
+color index             #bf616a default "~D"                 # deleted
+color index_author      #bf616a default "~D"
+color index_subject     #bf616a default "~D"
+color index_collapsed   #ebcb8b default
+
+# Pager headers
+color hdrdefault        #616e88 default
+color header            #88c0d0 default "^From:"
+color header            #81a1c1 default "^(To|Cc|Bcc|Reply-To):"
+color header            bold #eceff4 default "^Subject:"
+color header            #616e88 default "^Date:"
+color header            #8fbcbb default "^List-Id:"
+
+# Body
+color body              #88c0d0 default "(https?|ftp)://[^ \">\t\r\n)]+"
+color body              #88c0d0 default "[-a-zA-Z0-9_.+]+@[-a-zA-Z0-9_.]+"
+color body              bold #d8dee9 default "\\*[^*]+\\*"
+color body              underline #d8dee9 default "_[^_]+_"
+color quoted            #81a1c1 default
+color quoted1           #8fbcbb default
+color quoted2           #616e88 default
+color quoted3           #4c566a default
+color quoted4           #4c566a default
+color signature         #4c566a default
+color attachment        #b48ead default
+color bold              bold #eceff4 default
+color underline         underline #d8dee9 default
+
+# Diffs (patches by mail)
+color body              #a3be8c default "^\\+[^+].*"
+color body              #bf616a default "^-[^-].*"
+color body              #81a1c1 default "^@@.*"
+
+# PGP status lines
+color body              #a3be8c default "^(gpg: )?Good signature.*"
+color body              #a3be8c default "^\\[-- (Begin|End) signature information --\\]"
+color body              #bf616a default "^(gpg: )?(BAD|Bad) signature.*"
+color body              #ebcb8b default "^(gpg: )?(WARNING|Warning):.*"
+color body              #ebcb8b default "^\\[-- .*(not|cannot|can't).* --\\]"
+color body              #616e88 default "^\\[-- .* --\\]$"
+
+# Compose screen
+color compose header             #616e88 default
+color compose security_encrypt   #a3be8c default
+color compose security_sign      #88c0d0 default
+color compose security_both      #a3be8c default
+color compose security_none      #d08770 default

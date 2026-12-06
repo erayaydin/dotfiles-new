@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# bulkpattern <from|subject> <tag|delete|limit>: pre-fill a pattern prompt (X* macros)
+set -euo pipefail
+
+field=$1 action=$2
+# Fixed path, sourced by the macros
+out="$HOME/.local/var/cache/neomutt/bulk.muttrc"
+mkdir -p "$(dirname "$out")"
+
+value=$(python3 -c '
+import sys, email, re
+from email.header import decode_header, make_header
+from email.utils import parseaddr
+m = email.message_from_binary_file(sys.stdin.buffer)
+if sys.argv[1] == "from":
+    print(parseaddr(m.get("From", ""))[1])
+else:
+    s = str(make_header(decode_header(m.get("Subject", ""))))
+    s = re.sub(r"^((re|fwd?|aw|sv|ynt|ilt)(\[[0-9]+\])?:\s*)+", "", s, flags=re.I)
+    print(" ".join(s.split()))
+' "$field")
+
+if [[ -z $value ]]; then
+    printf 'echo "bulk: message has no %s"\n' "$field" >"$out"
+    exit 0
+fi
+
+# =f / =s: substring match; escape for neomutt
+q=${value//\\/\\\\}
+q=${q//\"/\\\"}
+if [[ $field == from ]]; then
+    op='=f'
+else
+    op='=s'
+fi
+case $action in
+    tag) fn='<tag-pattern>' ;;
+    delete) fn='<delete-pattern>' ;;
+    limit) fn='<limit>' ;;
+esac
+
+# One-shot <F35> macro: opens the prompt, you press Enter
+pat="$op \"$q\""
+pat=${pat//\\/\\\\}
+pat=${pat//\"/\\\"}
+printf 'macro index <F35> "%s%s"\n' "$fn" "$pat" >"$out"

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# text/calendar summary for the pager
+sed -e ':a;N;$!ba;s/\r\?\n[ \t]//g' | awk -F: '
+  /^BEGIN:VEVENT/ {e=1}
+  e && /^SUMMARY/   {sub(/^[^:]*:/,""); print "Event:     " $0}
+  e && /^DTSTART/   {sub(/^[^:]*:/,""); print "Start:     " $0}
+  e && /^DTEND/     {sub(/^[^:]*:/,""); print "End:       " $0}
+  e && /^LOCATION/  {sub(/^[^:]*:/,""); print "Location:  " $0}
+  e && /^ORGANIZER/ {sub(/.*mailto:/,""); print "Organizer: " $0}
+  e && /^ATTENDEE/  {sub(/.*mailto:/,""); print "Attendee:  " $0}
+  /^END:VEVENT/ {e=0; print ""}'

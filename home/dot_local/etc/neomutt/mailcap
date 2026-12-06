@@ -1,0 +1,10 @@
+# Inline first, then external
+text/html; xdg-open %s >/dev/null 2>&1 &; nametemplate=%s.html; test=test -n "$DISPLAY"
+text/html; w3m -I %{charset} -T text/html -dump -o display_link_number=1 -cols 100; copiousoutput; nametemplate=%s.html
+text/calendar; ~/.local/etc/neomutt/scripts/ical; copiousoutput
+application/ics; ~/.local/etc/neomutt/scripts/ical; copiousoutput
+application/pgp-keys; gpg --show-keys --with-fingerprint %s; copiousoutput
+application/pdf; xdg-open %s >/dev/null 2>&1 &; test=test -n "$DISPLAY"
+image/*; xdg-open %s >/dev/null 2>&1 &; test=test -n "$DISPLAY"
+video/*; xdg-open %s >/dev/null 2>&1 &; test=test -n "$DISPLAY"
+application/*; xdg-open %s >/dev/null 2>&1 &; test=test -n "$DISPLAY"

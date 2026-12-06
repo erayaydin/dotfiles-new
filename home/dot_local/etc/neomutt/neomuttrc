@@ -1,0 +1,159 @@
+# neomutt (README.md is the guide)
+
+set my_cfg = "~/.local/etc/neomutt"
+
+# Paths
+set folder           = "~/.local/share/mail"
+set mbox_type        = Maildir
+set header_cache     = "~/.local/var/cache/neomutt/headers"
+set message_cachedir = "~/.local/var/cache/neomutt/bodies"
+set tmp_dir          = "~/.local/var/cache/neomutt/tmp"
+set mailcap_path     = "$my_cfg/mailcap"
+set signature        = ""
+set history_file     = "~/.local/var/lib/neomutt/history"
+set save_history     = 1000
+set history          = 1000
+
+# Sending
+set sendmail         = "$my_cfg/scripts/sendmail"
+set use_envelope_from = yes          # msmtp picks the account from the envelope sender
+set envelope_from_address = ""
+# No Fcc: the servers keep Sent
+unset record
+set realname         = "Eray Aydın"
+set use_from         = yes
+set reverse_name     = yes           # reply from the address the mail was sent to
+set reverse_realname = no
+alternates "^erayaydinn@protonmail\\.com$" "^erayaydin2016@gmail\\.com$" \
+           "^eray\\.aydin@fingerprint\\.com$" "^hello@workshopsoft\\.io$"
+set editor           = "nvim +/^$ +nohlsearch"
+set edit_headers     = yes           # needed for the auto "Attach:" public key header
+set fast_reply       = yes
+set include          = yes
+set forward_format   = "Fwd: %s"
+set forward_quote    = no
+set mime_forward     = ask-no
+set reply_regex      = "^((re|fwd?|aw|sv|ynt|ilt)(\\[[0-9]+\\])?:[ \t]*)*"
+set attribution_intro = "On %{%a, %b %d, %Y at %H:%M}, %n wrote:"
+set sig_dashes       = yes
+set sig_on_top       = no
+set text_flowed      = yes
+set send_charset     = "us-ascii:utf-8"
+set abort_noattach   = ask-yes
+set abort_noattach_regex = "\\<(attach(ed|ment|ments)?|ekte|ekli|ek'?te|ekledim)\\>"
+set abort_nosubject  = ask-yes
+set abort_unmodified = yes
+set postpone         = ask-yes
+set recall           = no
+set user_agent       = no
+set hidden_host      = yes
+
+# Reading
+set mail_check       = 30
+set mail_check_stats = yes
+set mail_check_stats_interval = 60
+set timeout          = 15
+set sleep_time       = 0
+set wait_key         = no
+set delete           = yes
+set move             = no
+set mark_old         = no
+set beep             = no
+set confirm_append   = no
+set quit             = ask-yes
+set pipe_decode      = yes
+set thorough_search  = yes
+set auto_tag         = yes
+set count_alternatives = yes
+set use_threads      = reverse
+set sort             = last-date-received
+set sort_aux         = last-date-received
+set strict_threads   = no
+set collapse_unread  = yes
+set uncollapse_jump  = yes
+set narrow_tree      = yes
+# Status column symbols (README "Reading the message list")
+#                      tagged flagged deleted del-att replied old new old-thr new-thr %S-read %Z-read
+set flag_chars       = "●★✗×↩○•▫▪  "
+#                      good-sig encrypted signed has-key none
+set crypt_chars      = "✓⚿s⚷ "
+#                      not-to-me only-me to cc from-me list reply-to
+set to_chars         = " ·→cˇLr"
+
+# Pager
+set pager_index_lines = 10
+set pager_context     = 3
+set pager_stop        = yes
+set menu_scroll       = yes
+set tilde             = yes
+set markers           = no
+set smart_wrap        = yes
+set reflow_text       = yes
+set reflow_wrap       = 90
+set wrap              = 100
+set display_filter    = ""
+set allow_ansi        = no
+set mailcap_sanitize  = yes
+auto_view text/html text/calendar application/ics
+alternative_order text/plain text/enriched text/html *
+ignore *
+unignore from: to: cc: bcc: date: subject: reply-to: list-id: organization:
+unhdr_order *
+hdr_order from: to: cc: bcc: reply-to: date: subject: list-id:
+
+# Formats
+set date_format   = "%d %b %H:%M"
+set index_format  = "%<[1d?%[  %H:%M]&%<[1y?%[%d %b]&%[%d.%m.%y]>> %Z  %-22.22L  %?M?[%M] ?%s %> %?g?%g?"
+set status_format = " %D  %?u?%u unread  ?%?t?%t tagged  ?%?d?%d deleted  ?%?p?%p postponed  ?%> %?l?%l?  %P "
+set pager_format  = " %n  %> %s  %c "
+set compose_format = " Compose  %a attachments, ~%l  %> "
+set status_on_top = no
+set ts_enabled    = yes
+set ts_status_format = "neomutt  %D%?u? (%u)?"
+
+# Sidebar
+set sidebar_visible         = yes
+set sidebar_width           = 30
+set sidebar_short_path      = yes
+set sidebar_folder_indent   = no   # indentation comes from labels in scripts/sidebar-folders
+set sidebar_indent_string   = "  "
+set sidebar_delim_chars     = "/"
+set sidebar_divider_char    = "│"
+set sidebar_next_new_wrap   = yes
+set sidebar_non_empty_mailbox_only = no
+set sidebar_format          = "%D%* %?N?%N/?%S"   # unread/total
+
+# Notmuch
+set nm_config_file     = "~/.local/etc/notmuch/default/config"
+set nm_unread_tag      = unread
+set nm_exclude_tags    = "deleted spam"
+set nm_query_type      = threads
+set nm_db_limit        = 0
+set virtual_spool_file = no
+
+# Includes
+source "$my_cfg/gpg.muttrc"
+source "$my_cfg/mailboxes.muttrc"
+source "$my_cfg/binds.muttrc"
+source "$my_cfg/colors.muttrc"
+
+# Account switching
+# Reading: the folder picks the account (notmuch views: Proton)
+folder-hook .                "source $my_cfg/accounts/proton.muttrc"
+folder-hook "/gmail/"        "source $my_cfg/accounts/gmail.muttrc"
+folder-hook "/fingerprint/"  "source $my_cfg/accounts/fingerprint.muttrc"
+folder-hook "/workshopsoft/" "source $my_cfg/accounts/workshopsoft.muttrc"
+# Unified views: `a`/`d` only tag (scripts/notmuch-apply)
+folder-hook "notmuch://" "source $my_cfg/notmuch-view.muttrc"
+
+# Sending: From picks signature and key
+send-hook "~f erayaydinn@protonmail\\.com"   "source $my_cfg/accounts/proton.muttrc"
+send-hook "~f erayaydin2016@gmail\\.com"     "source $my_cfg/accounts/gmail.muttrc"
+send-hook "~f eray\\.aydin@fingerprint\\.com" "source $my_cfg/accounts/fingerprint.muttrc"
+send-hook "~f @workshopsoft\\.io"            "source $my_cfg/accounts/workshopsoft.muttrc"
+
+# Start in the unified inbox
+set spool_file = "Inbox"
+
+# Gmail family: `a` only in INBOX
+folder-hook "/(gmail|fingerprint|workshopsoft)/[^I]" "macro index,pager a '<enter-command>echo \"archive: only in INBOX\"<enter>'"

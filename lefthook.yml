@@ -10,10 +10,10 @@ pre-commit:
       glob: "*.toml"
       run: mise x -- taplo fmt --check {staged_files}
     shellcheck:
-      glob: "{*.sh,*xinitrc,*xprofile,*post-new}"
+      glob: "{*.sh,*xinitrc,*xprofile,*post-new,*neomutt/scripts/*}"
       run: mise x -- shellcheck -x {staged_files}
     shfmt:
-      glob: "{*.sh,*xinitrc,*xprofile,*post-new}"
+      glob: "{*.sh,*xinitrc,*xprofile,*post-new,*neomutt/scripts/*}"
       run: mise x -- shfmt -d {staged_files}
     jactionlint:
       glob: ".github/workflows/*.{yml,yaml}"
