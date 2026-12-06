@@ -9,3 +9,9 @@
   type: git-repo
   url: https://github.com/omerxx/tmux-sessionx.git
   refreshPeriod: 168h
+
+# ranger plugins
+.local/etc/ranger/plugins/ranger_devicons:
+  type: git-repo
+  url: https://github.com/alexanderjeurissen/ranger_devicons.git
+  refreshPeriod: 168h

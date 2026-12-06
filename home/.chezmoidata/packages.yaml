@@ -199,12 +199,17 @@ packages:
     ide:
       - intellij-idea-ultimate-edition
       - phpstorm
+      - phpstorm-jre
       - goland
+      - goland-jre
       - pycharm
       - rider
       - webstorm
+      - webstorm-jre
       - clion
+      - clion-jre
       - rustrover
+      - rustrover-jre
       - android-studio
       - unityhub
     games:
