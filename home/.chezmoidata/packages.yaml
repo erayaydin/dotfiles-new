@@ -141,6 +141,7 @@ packages:
       - arandr
       - appmenu-gtk-module
       - xdg-user-dirs
+      - xdg-utils
       - papirus-icon-theme
       - noto-fonts-emoji
       - ttf-firacode-nerd
