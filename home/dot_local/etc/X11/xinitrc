@@ -1,0 +1,30 @@
+#!/bin/sh
+
+# Session log
+session_logdir="$XDG_LOG_HOME/X11/xinit/$DISPLAY"
+session_logfile="$session_logdir/$(date +%s).log"
+mkdir -p "$session_logdir"
+ln -sf "$session_logfile" "$session_logdir/latest"
+exec 1>"$session_logfile" 2>&1
+
+if ! cd "$HOME"; then
+    exit 1
+fi
+
+if [ "${1:-}" = "external-only" ]; then
+    export EXTERNAL_ONLY=1
+fi
+
+# System and user snippets
+for f in /etc/X11/xinit/xinitrc.d/?*.sh "$XDG_CONFIG_HOME"/X11/xinitrc.d/?*.sh; do
+    if [ -r "$f" ]; then
+        # shellcheck source=/dev/null
+        . "$f"
+    fi
+done
+unset f
+
+# shellcheck source=/dev/null
+. "$XDG_CONFIG_HOME/X11/xprofile"
+
+exec i3

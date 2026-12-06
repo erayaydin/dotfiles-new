@@ -11,8 +11,8 @@ indent_size = 2
 [*.md]
 trim_trailing_whitespace = false
 
-[{*.sh,*.sh.tmpl,*.ps1,*.ps1.tmpl,justfile}]
+[{*.sh,*.sh.tmpl,*.ps1,*.ps1.tmpl,justfile,xinitrc,xprofile}]
 indent_size = 4
 
-[*.sh]
+[{*.sh,xinitrc,xprofile}]
 switch_case_indent = true

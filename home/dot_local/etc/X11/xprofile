@@ -1,0 +1,10 @@
+# shellcheck shell=sh
+# X session snippets
+
+for f in "$XDG_CONFIG_HOME"/X11/xprofile.d/?*.sh; do
+    if [ -r "$f" ]; then
+        # shellcheck source=/dev/null
+        . "$f"
+    fi
+done
+unset f

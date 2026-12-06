@@ -129,6 +129,7 @@ packages:
     desktop-x11:
       - xorg-server
       - xorg-xinit
+      - xorg-xrandr
       - xorg-xev
       - i3-wm
       - polybar

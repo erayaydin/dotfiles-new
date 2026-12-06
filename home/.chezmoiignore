@@ -2,6 +2,12 @@
 .chezmoiscripts/arch/**
 {{ end }}
 
+{{ if ne .chezmoi.os "linux" }}
+.local/etc/X11
+.local/etc/X11/**
+.local/etc/sh/interactive.d/80-screens.sh
+{{ end }}
+
 {{ if ne .chezmoi.os "darwin" }}
 .chezmoiscripts/darwin/**
 .local/lib/dotfiles
