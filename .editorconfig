@@ -11,10 +11,14 @@ indent_size = 2
 [*.md]
 trim_trailing_whitespace = false
 
-[{*.sh,*.sh.tmpl,*.ps1,*.ps1.tmpl,justfile,xinitrc,xprofile,*post-new,**/neomutt/scripts/*}]
+[{*.sh,*.sh.tmpl,*.ps1,*.ps1.tmpl,justfile,xinitrc,xprofile,*post-new}]
 indent_size = 4
 
-[{*.sh,xinitrc,xprofile,*post-new,**/neomutt/scripts/*}]
+[{*.sh,xinitrc,xprofile,*post-new}]
+switch_case_indent = true
+
+[**/neomutt/scripts/*]
+indent_size = 4
 switch_case_indent = true
 
 [*.py]
