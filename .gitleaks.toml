@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "public PGP key fingerprints"
+regexTarget = "line"
+regexes = ['''signingkey = [0-9A-F]{40}$''']
