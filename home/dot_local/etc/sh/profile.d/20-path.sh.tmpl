@@ -1,0 +1,7 @@
+# shellcheck shell=sh
+# Executables, the last one wins
+
+path prepend "$XDG_LIB_HOME/bin/common"
+path prepend "$XDG_LIB_HOME/bin/{{ .chezmoi.os }}"
+path prepend "$HOME/.local/bin"
+path prepend "$XDG_LIB_HOME/wrappers"

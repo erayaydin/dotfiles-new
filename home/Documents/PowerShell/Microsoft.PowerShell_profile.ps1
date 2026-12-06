@@ -5,6 +5,9 @@
 [Console]::InputEncoding = [System.Text.UTF8Encoding]::new($false)
 $OutputEncoding = [Console]::OutputEncoding
 
+# Executables
+$env:PATH = "$env:XDG_LIB_HOME\bin\windows;$env:PATH"
+
 # Editor
 $env:EDITOR = 'nvim'
 $env:VISUAL = 'nvim'
