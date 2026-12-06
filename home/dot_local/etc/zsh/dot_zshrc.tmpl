@@ -45,6 +45,15 @@ eval "$(oh-my-posh init zsh --config "$XDG_CONFIG_HOME/oh-my-posh/theme.omp.json
 # fzf
 source <(fzf --zsh)
 
+# nvm
+{{- if eq .chezmoi.os "darwin" }}
+if [ -s "$NVM_DIR/nvm.sh" ]; then
+    source "$NVM_DIR/nvm.sh" --no-use
+fi
+{{- else }}
+source /usr/share/nvm/init-nvm.sh --no-use
+{{- end }}
+
 # mise
 eval "$(mise activate zsh)"
 
