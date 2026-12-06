@@ -16,3 +16,6 @@ indent_size = 4
 
 [{*.sh,xinitrc,xprofile}]
 switch_case_indent = true
+
+[*.py]
+indent_size = 4

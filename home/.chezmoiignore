@@ -17,6 +17,8 @@
 .local/etc/picom/**
 .local/etc/gtk-3.0
 .local/etc/gtk-3.0/**
+.local/etc/qutebrowser
+.local/etc/qutebrowser/**
 .local/etc/sh/interactive.d/80-screens.sh
 {{ end }}
 
