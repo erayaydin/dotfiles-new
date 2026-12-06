@@ -456,3 +456,19 @@ packages:
     games: git@github.com:Calinou/scoop-games.git
     erayaydin: git@github.com:erayaydin/bucket.git
     radkod: git@github.com:RadKod/scoop-bucket.git
+  winget:
+    apps:
+      - Proton.ProtonVPN
+      - Audacity.Audacity
+      - Microsoft.WindowsTerminal
+    ide:
+      - Unity.UnityHub
+    games:
+      - Blizzard.BattleNet
+    peripherals:
+      - Logitech.GHUB
+      - Logitech.OptionsPlus
+      - SteelSeries.GG
+      - Guru3D.Afterburner
+      - Guru3D.RTSS
+      - Muse.MuseHub

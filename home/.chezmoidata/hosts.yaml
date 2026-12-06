@@ -6,7 +6,7 @@ hosts:
   eray-fingerprintmacbook:
     sets: [cli, shell, runtimes, mail, dev, dev-php, apps, ide, work]
   eray-tpadwin:
-    sets: [cli, shell, runtimes, fonts, dev, apps, ide, games]
+    sets: [cli, shell, runtimes, fonts, dev, apps, ide, games, peripherals]
   dotfiles-vm:
     sets: [cli, shell, runtimes, mail, dev, desktop-x11, apps]
   dotfiles-winvm:

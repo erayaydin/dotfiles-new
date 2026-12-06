@@ -1,0 +1,23 @@
+{{- $h := includeTemplate "host" . | fromJson -}}
+{{- $ids := list -}}
+{{- range $set := $h.sets -}}
+{{-   $ids = concat $ids (dig $set list $.packages.winget) -}}
+{{- end -}}
+# Installs the winget packages.
+# Re-runs whenever the rendered list changes.
+$ErrorActionPreference = 'Stop'
+
+$ids = @(
+{{- range $ids | uniq | sortAlpha }}
+    {{ . | squote }}
+{{- end }}
+)
+
+$failed = @()
+foreach ($id in $ids) {
+    winget list -e --id $id --source winget --accept-source-agreements *> $null
+    if ($LASTEXITCODE -eq 0) { continue }
+    winget install -e --id $id --source winget --silent --accept-package-agreements --accept-source-agreements
+    if ($LASTEXITCODE -ne 0) { $failed += $id }
+}
+if ($failed) { throw "winget could not install: $($failed -join ', ')" }
