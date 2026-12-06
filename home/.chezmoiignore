@@ -5,6 +5,8 @@
 {{ if ne .chezmoi.os "linux" }}
 .local/etc/X11
 .local/etc/X11/**
+.local/etc/i3
+.local/etc/i3/**
 .local/etc/sh/interactive.d/80-screens.sh
 {{ end }}
 

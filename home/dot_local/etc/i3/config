@@ -1,0 +1,159 @@
+# i3
+
+# Outputs
+set $OUTPUT_LEFT DP-1
+set $OUTPUT_RIGHT DP-4
+
+# Mod
+set $mod Mod4
+
+# Font
+font FiraCode Nerd Font:Eray-Icomoon:Noto Color Emoji
+
+# Gaps and borders
+for_window [class=".*"] border pixel 0
+smart_gaps on
+gaps outer 2
+gaps inner 10
+hide_edge_borders both
+
+# Behaviour
+mouse_warping none
+focus_follows_mouse no
+floating_modifier $mod
+default_orientation auto
+workspace_layout default
+
+# Workspaces
+set $WS1 "1: "
+set $WS2 "2: "
+set $WS3 "3: "
+set $WS4 "4: "
+set $WS5 "5: "
+set $WS6 "6: "
+set $WS7 "7: "
+set $WS8 "8: "
+workspace $WS1 output $OUTPUT_LEFT
+workspace $WS2 output $OUTPUT_LEFT
+workspace $WS3 output $OUTPUT_LEFT
+workspace $WS4 output $OUTPUT_LEFT
+workspace $WS5 output $OUTPUT_RIGHT
+workspace $WS6 output $OUTPUT_RIGHT
+workspace $WS7 output $OUTPUT_RIGHT
+workspace $WS8 output $OUTPUT_RIGHT
+
+# Assignments
+assign [class="Chromium"] $WS2
+assign [class="qutebrowser"] $WS2
+assign [class="Phpstorm"] $WS3
+assign [class="Rustrover"] $WS3
+assign [class="jetbrains-*"] $WS3
+assign [class="^org\.wezfurlong\.wezterm$"] $WS4
+assign [class="vlc"] $WS6
+assign [class="smplayer"] $WS6
+assign [class="Steam"] $WS8
+assign [class="Battle.net.exe"] $WS8
+
+# Window rules
+for_window [window_role="pop-up"] floating enable, move absolute center
+for_window [window_role="Open Files"] floating enable sticky
+for_window [window_role="File Operation Progress"] floating enable sticky
+for_window [window_role="Save As"] floating enable
+for_window [class="Steam"] floating enable
+for_window [instance="file_progress"] sticky enable
+for_window [class="^jetbrains-.+"][window_type=dialog] focus
+
+# Apps
+bindsym $mod+Return exec wezterm
+bindsym $mod+Shift+t exec xterm
+bindsym $mod+c exec chromium
+bindsym $mod+q exec qutebrowser
+bindsym $mod+d exec --no-startup-id launcher
+bindsym $mod+Shift+d exec --no-startup-id launcher-apps
+bindsym $mod+Print exec maim --select ~/Pictures/Screenshots/$(date +%F-%T).png
+
+# Focus
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+bindsym $mod+Down focus down
+bindsym $mod+Left focus left
+bindsym $mod+p focus parent
+bindsym $mod+j focus child
+bindsym $mod+space focus mode_toggle
+
+# Move
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+p move workspace to output right
+bindsym $mod+Shift+q kill
+
+# Layout
+bindsym $mod+h split h
+bindsym $mod+v split v
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+Shift+s sticky toggle
+
+# Scratchpad
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+# Media
+bindsym XF86AudioRaiseVolume exec amixer -q set Master 5%+
+bindsym XF86AudioLowerVolume exec amixer -q set Master 5%-
+bindsym XF86AudioMute exec amixer -q set Master toggle
+bindsym $mod+Shift+v exec --no-startup-id "amixer set Capture toggle"
+bindsym XF86MonBrightnessUp exec light -A 5
+bindsym XF86MonBrightnessDown exec light -U 5
+
+# Workspace keys
+bindsym $mod+1 workspace $WS1
+bindsym $mod+2 workspace $WS2
+bindsym $mod+3 workspace $WS3
+bindsym $mod+4 workspace $WS4
+bindsym $mod+5 workspace $WS5
+bindsym $mod+6 workspace $WS6
+bindsym $mod+7 workspace $WS7
+bindsym $mod+8 workspace $WS8
+bindsym $mod+Shift+1 move container to workspace $WS1
+bindsym $mod+Shift+2 move container to workspace $WS2
+bindsym $mod+Shift+3 move container to workspace $WS3
+bindsym $mod+Shift+4 move container to workspace $WS4
+bindsym $mod+Shift+5 move container to workspace $WS5
+bindsym $mod+Shift+6 move container to workspace $WS6
+bindsym $mod+Shift+7 move container to workspace $WS7
+bindsym $mod+Shift+8 move container to workspace $WS8
+
+# i3
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+bindsym $mod+r mode "Resize"
+bindsym $mod+Shift+e mode "Power"
+
+mode "Resize" {
+  bindsym Up resize shrink height 10 px or 10 ppt
+  bindsym Right resize grow width 10 px or 10 ppt
+  bindsym Down resize grow height 10 px or 10 ppt
+  bindsym Left resize shrink width 10 px or 10 ppt
+  bindsym Escape mode "default"
+}
+
+mode "Power" {
+  bindsym l exec --no-startup-id lockscreen, mode "default"
+  bindsym r exec --no-startup-id sudo systemctl reboot, mode "default"
+  bindsym s exec --no-startup-id sudo systemctl poweroff -i, mode "default"
+  bindsym h exec --no-startup-id lockscreen && sudo systemctl hibernate, mode "default"
+  bindsym u exec --no-startup-id lockscreen && sudo systemctl suspend, mode "default"
+  bindsym e exec --no-startup-id i3-msg exit, mode "default"
+  bindsym Return mode "default"
+  bindsym Escape mode "default"
+}
+
+# Autostart
+exec_always --no-startup-id picom --config $XDG_CONFIG_HOME/picom/picom.conf
+exec_always --no-startup-id $XDG_CONFIG_HOME/polybar/launch.sh
