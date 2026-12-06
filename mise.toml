@@ -1,4 +1,5 @@
 [tools]
+chezmoi = "2.74.2"
 cocogitto = "7.0.0"
 gitleaks = "8.30.1"
 jactionlint = "2.7.1"
