@@ -1,0 +1,11 @@
+[Unit]
+Description=Battery notifications (low, charger connected/disconnected)
+ConditionPathExistsGlob=/sys/class/power_supply/BAT*
+
+[Service]
+ExecStart=%h/.local/lib/bin/linux/battery-notify
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

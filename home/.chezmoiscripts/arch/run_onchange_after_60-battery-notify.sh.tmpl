@@ -1,0 +1,6 @@
+#!/bin/sh
+# unit hash: {{ include "dot_local/etc/systemd/user/battery-notify.service" | sha256sum }}
+set -eu
+systemctl --user daemon-reload
+systemctl --user enable battery-notify.service
+systemctl --user restart battery-notify.service
