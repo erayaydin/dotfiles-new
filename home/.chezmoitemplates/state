@@ -1,0 +1,6 @@
+{{- /* What's set up on this machine, detected: {{ $st := includeTemplate "state" . | fromJson }} */ -}}
+{{- $lib := joinPath .chezmoi.homeDir ".local/var/lib" -}}
+{{- dict
+    "gpg" (gt (len (glob (joinPath $lib "gnupg/private-keys-v1.d/*.key"))) 0)
+    "pass" (gt (len (glob (joinPath $lib "pass/.gpg-id"))) 0)
+  | toJson -}}

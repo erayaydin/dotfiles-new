@@ -15,4 +15,6 @@ Library/**
 
 {{ if ne .chezmoi.os "windows" }}
 .chezmoiscripts/windows/**
+{{ else }}
+.chezmoiscripts/unix/**
 {{ end }}

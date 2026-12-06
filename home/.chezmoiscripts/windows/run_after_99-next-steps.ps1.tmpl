@@ -1,0 +1,7 @@
+{{- $st := includeTemplate "state" . | fromJson -}}
+{{ if not $st.gpg -}}
+Write-Host 'next: import your GPG keys, then run: chezmoi apply'
+{{ end -}}
+{{ if not $st.pass -}}
+Write-Host 'next: clone your pass store into ~/.local/var/lib/pass, then run: chezmoi apply'
+{{ end -}}
