@@ -8,3 +8,8 @@ regexes = [
   '''signingkey = [0-9A-F]{40}$''',
   '''pgp_(default_key|sign_as) += "[0-9A-F]{40}"$''',
 ]
+
+[[allowlists]]
+description = "public minisign keys (dnscrypt-proxy resolver lists)"
+regexTarget = "line"
+regexes = ['''minisign_key = 'RW[A-Za-z0-9+/]{54}'$''']
