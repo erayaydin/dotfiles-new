@@ -408,6 +408,7 @@ packages:
       - pipx
     dev:
       - docker
+      - claude-code
       - make
       - cmake
       - terraform
