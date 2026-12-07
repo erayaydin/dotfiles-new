@@ -1,77 +1,36 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-sudo tee /etc/iwd/main.conf >/dev/null <<'EOF'
+sudo tee /etc/iwd/main.conf >/dev/null <<'CONF'
 # managed by chezmoi
 [General]
 EnableNetworkConfiguration=false
-EOF
+CONF
 
-sudo tee /etc/systemd/network/20-wired.network >/dev/null <<'EOF'
+sudo tee /etc/systemd/network/20-wired.network >/dev/null <<'CONF'
 # managed by chezmoi
 [Match]
 Name=en* eth*
 
-[Link]
-RequiredForOnline=no
+{{ includeTemplate "network/wired.network" (dict "adblock" true) -}}
+CONF
 
-[Network]
-DHCP=yes
-# dnscrypt-proxy (ad blocking)
-DNS=127.0.0.1
-
-[DHCPv4]
-RouteMetric=100
-UseDNS=no
-
-[DHCPv6]
-UseDNS=no
-
-[IPv6AcceptRA]
-RouteMetric=100
-UseDNS=no
-EOF
-
-sudo tee /etc/systemd/network/24-wireless-adblock.network >/dev/null <<'EOF'
+sudo tee /etc/systemd/network/24-wireless-adblock.network >/dev/null <<'CONF'
 # managed by chezmoi
 [Match]
 Type=wlan
-SSID={{ .network.adblock_ssids | join " " }}
+SSID={{ range $i, $s := .network.adblock_ssids }}{{ if $i }} {{ end }}{{ $s | quote }}{{ end }}
 
-[Network]
-DHCP=yes
-IgnoreCarrierLoss=3s
-# dnscrypt-proxy (ad blocking)
-DNS=127.0.0.1
+{{ includeTemplate "network/wireless.network" (dict "adblock" true) -}}
+CONF
 
-[DHCPv4]
-RouteMetric=600
-UseDNS=no
-
-[DHCPv6]
-UseDNS=no
-
-[IPv6AcceptRA]
-RouteMetric=600
-UseDNS=no
-EOF
-
-sudo tee /etc/systemd/network/25-wireless.network >/dev/null <<'EOF'
+sudo tee /etc/systemd/network/25-wireless.network >/dev/null <<'CONF'
 # managed by chezmoi
 [Match]
 Type=wlan
 
-[Network]
-DHCP=yes
-# keep the address while client roams between access points
-IgnoreCarrierLoss=3s
-
-[DHCPv4]
-RouteMetric=600
-
-[IPv6AcceptRA]
-RouteMetric=600
-EOF
+{{ includeTemplate "network/wireless.network" (dict "adblock" false) -}}
+CONF
 
 # resolved's stub; a plain file also becomes a global DNS server
 sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf

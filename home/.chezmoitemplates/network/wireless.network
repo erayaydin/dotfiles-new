@@ -1,0 +1,23 @@
+[Network]
+DHCP=yes
+# keep the address while client roams between access points
+IgnoreCarrierLoss=3s
+{{- if .adblock }}
+# dnscrypt-proxy (ad blocking)
+DNS=127.0.0.1
+{{- end }}
+
+[DHCPv4]
+RouteMetric=600
+{{- if .adblock }}
+UseDNS=no
+
+[DHCPv6]
+UseDNS=no
+{{- end }}
+
+[IPv6AcceptRA]
+RouteMetric=600
+{{- if .adblock }}
+UseDNS=no
+{{- end }}

@@ -1,0 +1,19 @@
+#!/bin/sh
+# dns-adblock: ad-blocking DNS per network
+set -eu
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+cat >"$tmp/dns-adblock" <<'SCRIPT'
+{{ includeTemplate "network/dns-adblock.sh" . -}}
+SCRIPT
+
+cat >"$tmp/sudoers-dns-adblock" <<'EOF'
+{{ .chezmoi.username }} ALL=(root) NOPASSWD: /usr/local/bin/dns-adblock
+EOF
+
+visudo -c -q -f "$tmp/sudoers-dns-adblock"
+
+sudo install -o root -g root -m 0755 "$tmp/dns-adblock" /usr/local/bin/
+sudo install -o root -g root -m 0440 "$tmp/sudoers-dns-adblock" /etc/sudoers.d/dns-adblock

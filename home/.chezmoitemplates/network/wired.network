@@ -1,0 +1,24 @@
+[Link]
+RequiredForOnline=no
+
+[Network]
+DHCP=yes
+{{- if .adblock }}
+# dnscrypt-proxy (ad blocking)
+DNS=127.0.0.1
+{{- end }}
+
+[DHCPv4]
+RouteMetric=100
+{{- if .adblock }}
+UseDNS=no
+
+[DHCPv6]
+UseDNS=no
+{{- end }}
+
+[IPv6AcceptRA]
+RouteMetric=100
+{{- if .adblock }}
+UseDNS=no
+{{- end }}
