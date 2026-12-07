@@ -7,9 +7,8 @@ if [[ $TERM == linux && $TTY == /dev/tty<-> && -w /dev/fb0 ]] && (( $+commands[f
     next="$XDG_RUNTIME_DIR/fbterm-next.${TTY:t}"
     while :; do
         rm -f "$next"
-        # stderr: the shortcut warning (no cap_sys_tty_config, not needed)
-        FBTERM_NEXT=$next fbterm 2>/dev/null
-        # no file: fbterm failed, stay on the plain console (run fbterm to see why)
+        FBTERM_NEXT=$next fbterm
+        # no file: fbterm failed, stay on the plain console
         if [[ ! -e $next ]]; then
             break
         fi
@@ -20,6 +19,8 @@ if [[ $TERM == linux && $TTY == /dev/tty<-> && -w /dev/fb0 ]] && (( $+commands[f
     done
     unset next
 elif [[ -n $FBTERM_NEXT && $TERM == linux ]]; then
+    # fbterm prints a shortcut warning here (no cap_sys_tty_config, not needed)
+    clear
     print exit >|"$FBTERM_NEXT"
     startx() {
         print startx >|"$FBTERM_NEXT"
