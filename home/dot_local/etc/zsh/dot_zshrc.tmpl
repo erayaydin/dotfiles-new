@@ -84,6 +84,10 @@ source /usr/share/nvm/init-nvm.sh --no-use
 # mise
 eval "$(mise activate zsh)"
 
+# Console has 8 colors (fg=8 fails); bold black shows as gray
+if [[ $TERM == linux ]]; then
+    ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=black,bold'
+fi
 source "$plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
 source "$plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 unset plugins
