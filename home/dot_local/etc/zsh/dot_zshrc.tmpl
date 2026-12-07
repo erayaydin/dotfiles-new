@@ -1,7 +1,5 @@
 # Interactive zsh
-emulate sh -c '. "$XDG_CONFIG_HOME/sh/interactive.sh"'
 {{- if eq .chezmoi.os "linux" }}
-
 # fbterm on the console; `startx` in it quits fbterm and starts X on this VT
 if [[ $TERM == linux && $TTY == /dev/tty<-> && -w /dev/fb0 ]] && (( $+commands[fbterm] )); then
     next="$XDG_RUNTIME_DIR/fbterm-next.${TTY:t}"
@@ -19,7 +17,7 @@ if [[ $TERM == linux && $TTY == /dev/tty<-> && -w /dev/fb0 ]] && (( $+commands[f
     done
     unset next
 elif [[ -n $FBTERM_NEXT && $TERM == linux ]]; then
-    # fbterm prints a shortcut warning here (no cap_sys_tty_config, not needed)
+    # fbterm's shortcut warning (no cap_sys_tty_config); before fastfetch
     clear
     print exit >|"$FBTERM_NEXT"
     startx() {
@@ -28,6 +26,8 @@ elif [[ -n $FBTERM_NEXT && $TERM == linux ]]; then
     }
 fi
 {{- end }}
+
+emulate sh -c '. "$XDG_CONFIG_HOME/sh/interactive.sh"'
 
 mkdir -p "$XDG_STATE_HOME/zsh" "$XDG_CACHE_HOME/zsh"
 
