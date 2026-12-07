@@ -23,8 +23,8 @@ sudo install -D -o root -g root -m 0644 "$tmp/profiles.conf" /etc/tlp.d/20-profi
 
 # Conflicts with TLP's radio switching (ArchWiki)
 sudo systemctl mask systemd-rfkill.service systemd-rfkill.socket
+
+# tlpctl: profiles without root; before tlp start, which checks for it
+sudo systemctl enable --now tlp-pd.service
 sudo systemctl enable tlp.service
 sudo tlp start
-
-# tlpctl: profiles without root
-sudo systemctl enable --now tlp-pd.service
