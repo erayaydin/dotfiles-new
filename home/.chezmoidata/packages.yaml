@@ -28,6 +28,7 @@ packages:
       - hwinfo
       - usbutils
       - perf
+      - tlp
     cli:
       - 7zip
       - bat
