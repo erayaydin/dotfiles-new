@@ -12,6 +12,12 @@ $env:PATH = "$env:XDG_LIB_HOME\bin\windows;$env:PATH"
 $env:EDITOR = 'nvim'
 $env:VISUAL = 'nvim'
 
+# Interactive consoles only from here
+$nonInteractive = [Environment]::GetCommandLineArgs() -like '-NonI*'
+if ([Console]::IsOutputRedirected -or $nonInteractive) {
+    return
+}
+
 # PSReadLine
 Set-PSReadLineOption -EditMode Vi
 Set-PSReadLineOption -HistoryNoDuplicates
