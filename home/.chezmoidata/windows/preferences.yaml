@@ -1,0 +1,68 @@
+# Windows: Explorer, taskbar, Start, input and suggestion preferences
+windows:
+  preferences:
+    user:
+      'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced':
+        TaskbarMn: 0  # no Chat
+        ShowTaskViewButton: 0
+        ShowCopilotButton: 0
+        Start_TrackDocs: 0
+        Start_IrisRecommendations: 0
+        Start_AccountNotifications: 0
+      'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search':
+        SearchboxTaskbarMode: 0  # no search box
+        BingSearchEnabled: 0
+        CortanaConsent: 0
+      'HKCU:\Software\Microsoft\Windows\CurrentVersion\SearchSettings':
+        IsDynamicSearchBoxEnabled: 0  # no search highlights
+      'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize':
+        AppsUseLightTheme: 0
+        SystemUsesLightTheme: 0
+      'HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32':
+        '': ''  # classic context menu
+      'HKCU:\Control Panel\Desktop':
+        MenuShowDelay: '0'
+      'HKCU:\Control Panel\Mouse':
+        MouseSpeed: '0'  # no pointer acceleration
+      'HKCU:\Control Panel\Accessibility\StickyKeys':
+        Flags: '506'  # no Shift x5 shortcut
+      'HKCU:\System\GameConfigStore':
+        GameDVR_Enabled: 0
+      'HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR':
+        AppCaptureEnabled: 0
+      'HKCU:\Software\Microsoft\GameBar':
+        UseNexusForGameBarEnabled: 0
+      'HKCU:\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo':
+        Enabled: 0
+      'HKCU:\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement':
+        ScoobeSystemSettingEnabled: 0  # no "finish setting up" nag
+      'HKCU:\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager':
+        ContentDeliveryAllowed: 0
+        FeatureManagementEnabled: 0
+        OemPreInstalledAppsEnabled: 0
+        PreInstalledAppsEnabled: 0
+        PreInstalledAppsEverEnabled: 0
+        RotatingLockScreenEnabled: 0
+        RotatingLockScreenOverlayEnabled: 0
+        SilentInstalledAppsEnabled: 0
+        SoftLandingEnabled: 0
+        SubscribedContentEnabled: 0
+        SubscribedContent-310093Enabled: 0
+        SubscribedContent-314559Enabled: 0
+        SubscribedContent-338387Enabled: 0
+        SubscribedContent-338388Enabled: 0
+        SubscribedContent-338389Enabled: 0
+        SubscribedContent-338393Enabled: 0
+        SubscribedContent-353694Enabled: 0
+        SubscribedContent-353696Enabled: 0
+        SubscribedContent-88000326Enabled: 0
+        SystemPaneSuggestionsEnabled: 0
+    # HKCU policy keys are read-only without admin
+    admin:
+      'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer':
+        HideSCAMeetNow: 1
+        NoInternetOpenWith: 1  # no "look for an app in the Store"
+        NoLowDiskSpaceChecks: 1
+        LinkResolveIgnoreLinkInfo: 1
+        NoResolveSearch: 1
+        NoResolveTrack: 1
