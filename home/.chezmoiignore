@@ -6,6 +6,14 @@
 .local/etc/yay/**
 {{ end }}
 
+{{ $h := includeTemplate "host" . | fromJson }}
+{{ if not (has "tpad" $h.sets) }}
+# ThinkPad only: iwd network, fan, TLP
+.chezmoiscripts/arch/20-network.sh
+.chezmoiscripts/arch/70-thinkpad.sh
+.chezmoiscripts/arch/75-tlp.sh
+{{ end }}
+
 {{ if ne .chezmoi.os "linux" }}
 .local/etc/X11
 .local/etc/X11/**
