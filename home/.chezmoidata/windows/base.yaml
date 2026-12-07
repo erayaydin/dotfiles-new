@@ -1,0 +1,16 @@
+# Windows: Developer Mode, long paths, Explorer basics, optional features
+windows:
+  base:
+    user:
+      'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced':
+        Hidden: 1  # show hidden files
+        HideFileExt: 0  # show extensions
+    admin:
+      'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock':
+        AllowDevelopmentWithoutDevLicense: 1  # Developer Mode
+      'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem':
+        LongPathsEnabled: 1
+    features:
+      - VirtualMachinePlatform
+      - NetFx3
+      - NetFx4-AdvSrvs
