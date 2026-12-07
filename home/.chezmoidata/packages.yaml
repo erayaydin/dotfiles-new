@@ -144,6 +144,7 @@ packages:
       - papirus-icon-theme
       - noto-fonts-emoji
       - ttf-firacode-nerd
+      - ttf-nerd-fonts-symbols
       - pipewire-alsa
       - pipewire-pulse
       - wireplumber
