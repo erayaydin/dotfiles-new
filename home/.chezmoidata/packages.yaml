@@ -465,7 +465,6 @@ packages:
     apps:
       - Proton.ProtonVPN
       - Audacity.Audacity
-      - Microsoft.WindowsTerminal
     ide:
       - Unity.UnityHub
     games:
