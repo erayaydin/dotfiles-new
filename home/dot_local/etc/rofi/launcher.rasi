@@ -1,17 +1,17 @@
 /* Catppuccin Mocha, layout from the Nordic theme by undiabler */
 
 * {
-  font: "Eray\-Icomoon 12";
+  font: "Symbols Nerd Font 12";
 }
 
 configuration {
-  font: "Eray\-Icomoon 12";
+  font: "Symbols Nerd Font 12";
   line-margin: 10;
 
-  display-ssh:    " ";
-  display-run:    " ";
-  display-drun:   " ";
-  display-window: " ";
+  display-ssh:    " 󰒍";
+  display-run:    " 󰞷";
+  display-drun:   " 󰀻";
+  display-window: " 󰘔";
   display-combi:  "";
   show-icons:     true;
 }
@@ -40,7 +40,7 @@ window {
 
   transparent: rgba(30,30,46,0);
 
-  font: "Eray\-Icomoon 12";
+  font: "Symbols Nerd Font 12";
 }
 
 window {
