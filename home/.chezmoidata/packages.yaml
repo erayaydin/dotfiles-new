@@ -411,7 +411,6 @@ packages:
       - make
       - cmake
       - terraform
-      - wiresock
       - gcc
       - dotnet-sdk
       - upm
