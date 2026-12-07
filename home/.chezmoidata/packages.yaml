@@ -317,7 +317,6 @@ packages:
       - minikube
       - wtfis
       - nghttp2
-      - jcode
       - gcc
       - mono
   cask:
