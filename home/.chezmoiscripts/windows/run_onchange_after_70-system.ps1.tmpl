@@ -29,7 +29,7 @@ function Invoke-Step($what, [scriptblock]$do) {
     }
 }
 
-function Get-Values($section) {
+function Get-Setting($section) {
     foreach ($g in $groups.Values) {
         $keys = $g[$section]
         if (-not $keys) { continue }
@@ -91,7 +91,7 @@ function Test-Reg($v) {
     }
 }
 
-function Set-Reg($v) {
+function Write-Reg($v) {
     $root, $sub = Open-Hive $v.Key
     $k = $root.CreateSubKey($sub)
     try {
@@ -108,7 +108,7 @@ function Get-Task($path) {
     Get-ScheduledTask -TaskPath $dir -TaskName $name -ErrorAction SilentlyContinue
 }
 
-function Set-StartType($name, $type) {
+function Write-StartType($name, $type) {
     try {
         Set-Service -Name $name -StartupType $type
     } catch {
@@ -131,7 +131,7 @@ function Get-Pending {
         $t -and (($t.State -ne 'Disabled') -ne $_.Value)
     }
     [ordered]@{
-        Registry = @(Get-Values 'admin' | Where-Object { -not (Test-Reg $_) })
+        Registry = @(Get-Setting 'admin' | Where-Object { -not (Test-Reg $_) })
         Features = @(Get-List 'features' | Where-Object {
                 (Get-CimInstance Win32_OptionalFeature -Filter "Name='$_'").InstallState -ne 1
             })
@@ -143,9 +143,9 @@ function Get-Pending {
 
 if (-not $Log) {
     $changed = $false
-    foreach ($v in Get-Values 'user') {
+    foreach ($v in Get-Setting 'user') {
         if (Test-Reg $v) { continue }
-        Invoke-Step "set $($v.Key)\$($v.Name)" { Set-Reg $v }
+        Invoke-Step "set $($v.Key)\$($v.Name)" { Write-Reg $v }
         $changed = $true
     }
     if ($changed) { Say 'sign out (or restart Explorer) for Explorer and taskbar changes' }
@@ -170,7 +170,7 @@ if (-not $Log) {
 } else {
     $pending = Get-Pending
     foreach ($v in $pending.Registry) {
-        Invoke-Step "set $($v.Key)\$($v.Name)" { Set-Reg $v }
+        Invoke-Step "set $($v.Key)\$($v.Name)" { Write-Reg $v }
     }
     foreach ($f in $pending.Features) {
         Invoke-Step "enable feature $f (reboot needed)" {
@@ -178,7 +178,7 @@ if (-not $Log) {
         }
     }
     foreach ($s in $pending.Services) {
-        Invoke-Step "service $($s.Key): $($s.Value)" { Set-StartType $s.Key $s.Value }
+        Invoke-Step "service $($s.Key): $($s.Value)" { Write-StartType $s.Key $s.Value }
     }
     foreach ($t in $pending.Tasks) {
         $state = if ($t.Value) { 'enabled' } else { 'disabled' }
