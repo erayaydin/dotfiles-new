@@ -12,6 +12,9 @@
 {{- $local := dict -}}
 {{- if hasKey . "local" }}{{ $local = .local }}{{ end -}}
 
+# State file
+persistentState = {{ joinPath .chezmoi.homeDir ".local/var/lib/chezmoi/chezmoistate.boltdb" | quote }}
+
 [data]
   host = {{ $host | quote }}
   name = {{ $name | quote }}
