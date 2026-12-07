@@ -433,9 +433,6 @@ packages:
       - protonmail-bridge
       - homekeeper
       - homekeeper-app
-      - komorebi
-      - yasb
-      - autohotkey
       - powertoys
       - keyviz
       - winmerge
