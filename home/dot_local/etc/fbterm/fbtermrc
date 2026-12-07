@@ -1,5 +1,6 @@
 # fbterm
-font-names=JetBrains Mono,Symbols Nerd Font Mono
+# icons: Nerd Font Mono patched to a 0.6em cell (Symbols Mono is 1em)
+font-names=JetBrains Mono,FiraCode Nerd Font Mono
 font-size=24
 history-lines=0
 
