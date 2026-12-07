@@ -148,6 +148,8 @@ packages:
       - noto-fonts-emoji
       - ttf-firacode-nerd
       - ttf-nerd-fonts-symbols
+      - ttf-jetbrains-mono
+      - kmscon
       - pipewire-alsa
       - pipewire-pulse
       - wireplumber
@@ -194,7 +196,6 @@ packages:
     desktop-x11:
       - betterlockscreen
       - nordzy-cursors
-      - fbterm
     apps:
       - ferdium
       - homekeeper-bin

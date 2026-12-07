@@ -7,6 +7,10 @@
 {{ end }}
 
 {{ $h := includeTemplate "host" . | fromJson }}
+{{ if not (has "desktop-x11" $h.sets) }}
+# X desktop hosts only: kmscon consoles
+.chezmoiscripts/arch/45-kmscon.sh
+{{ end }}
 {{ if not (has "tpad" $h.sets) }}
 # ThinkPad only: iwd network, DNS, fan, TLP
 .chezmoiscripts/arch/20-network.sh
@@ -30,8 +34,6 @@
 .local/etc/dunst/**
 .local/etc/picom
 .local/etc/picom/**
-.local/etc/fbterm
-.local/etc/fbterm/**
 .local/etc/gtk-3.0
 .local/etc/gtk-3.0/**
 .local/etc/homekeeper

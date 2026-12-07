@@ -1,32 +1,4 @@
 # Interactive zsh
-{{- if eq .chezmoi.os "linux" }}
-# fbterm on the console; `startx` in it quits fbterm and starts X on this VT
-if [[ $TERM == linux && $TTY == /dev/tty<-> && -w /dev/fb0 ]] && (( $+commands[fbterm] )); then
-    next="$XDG_RUNTIME_DIR/fbterm-next.${TTY:t}"
-    while :; do
-        rm -f "$next"
-        FBTERM_NEXT=$next fbterm
-        # no file: fbterm failed, stay on the plain console
-        if [[ ! -e $next ]]; then
-            break
-        fi
-        if [[ $(<"$next") != startx ]]; then
-            exit
-        fi
-        startx
-    done
-    unset next
-elif [[ -n $FBTERM_NEXT && $TERM == linux ]]; then
-    # fbterm's shortcut warning (no cap_sys_tty_config); before fastfetch
-    clear
-    print exit >|"$FBTERM_NEXT"
-    startx() {
-        print startx >|"$FBTERM_NEXT"
-        exit
-    }
-fi
-{{- end }}
-
 emulate sh -c '. "$XDG_CONFIG_HOME/sh/interactive.sh"'
 
 mkdir -p "$XDG_STATE_HOME/zsh" "$XDG_CACHE_HOME/zsh"
