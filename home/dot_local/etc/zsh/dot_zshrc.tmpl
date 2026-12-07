@@ -39,8 +39,12 @@ zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path "$XDG_CACHE_HOME/zsh/zcompcache"
 
-# Prompt
-eval "$(oh-my-posh init zsh --config "$XDG_CONFIG_HOME/oh-my-posh/theme.omp.json")"
+# Prompt; plain on the Linux console (tty1 getty: 8 colors, no Nerd glyphs)
+if [[ $TERM == linux ]]; then
+    PROMPT='%(?..%F{red}%? %f)%F{blue}%~%f %# '
+else
+    eval "$(oh-my-posh init zsh --config "$XDG_CONFIG_HOME/oh-my-posh/theme.omp.json")"
+fi
 
 # fzf
 source <(fzf --zsh)
@@ -57,7 +61,7 @@ source /usr/share/nvm/init-nvm.sh --no-use
 # mise
 eval "$(mise activate zsh)"
 
-# Console has 8 colors (fg=8 fails); bold black shows as gray
+# Linux console has 8 colors (fg=8 fails); bold black shows as gray
 if [[ $TERM == linux ]]; then
     ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=black,bold'
 fi
