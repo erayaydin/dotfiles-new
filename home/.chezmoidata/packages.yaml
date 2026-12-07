@@ -29,6 +29,7 @@ packages:
       - usbutils
       - perf
       - tlp
+      - tlp-pd
     cli:
       - 7zip
       - bat

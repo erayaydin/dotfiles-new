@@ -8,24 +8,14 @@ cat >"$tmp/thinkpad-fan" <<'SCRIPT'
 {{ include ".chezmoitemplates/thinkpad/thinkpad-fan.sh" -}}
 SCRIPT
 
-cat >"$tmp/power-profile" <<'SCRIPT'
-{{ include ".chezmoitemplates/thinkpad/power-profile.sh" -}}
-SCRIPT
-
 cat >"$tmp/sudoers-thinkpad-fan" <<'EOF'
 {{ .chezmoi.username }} ALL=(root) NOPASSWD: /usr/local/bin/thinkpad-fan
 EOF
 
-cat >"$tmp/sudoers-power-profile" <<'EOF'
-{{ .chezmoi.username }} ALL=(root) NOPASSWD: /usr/local/bin/power-profile
-EOF
-
 visudo -c -q -f "$tmp/sudoers-thinkpad-fan"
-visudo -c -q -f "$tmp/sudoers-power-profile"
 
-sudo install -o root -g root -m 0755 "$tmp/thinkpad-fan" "$tmp/power-profile" /usr/local/bin/
+sudo install -o root -g root -m 0755 "$tmp/thinkpad-fan" /usr/local/bin/
 sudo install -o root -g root -m 0440 "$tmp/sudoers-thinkpad-fan" /etc/sudoers.d/thinkpad-fan
-sudo install -o root -g root -m 0440 "$tmp/sudoers-power-profile" /etc/sudoers.d/power-profile
 
 sudo tee /etc/modprobe.d/thinkpad_acpi.conf >/dev/null <<'EOF'
 # managed by chezmoi
