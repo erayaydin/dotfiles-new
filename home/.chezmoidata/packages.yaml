@@ -385,6 +385,7 @@ packages:
       - oh-my-posh
       - gopass
       - windirstat
+      - sysmon
       - scoop-search
       - scoop-completion
       - dirhash
@@ -461,6 +462,7 @@ packages:
     games: git@github.com:Calinou/scoop-games.git
     erayaydin: git@github.com:erayaydin/bucket.git
     radkod: git@github.com:RadKod/scoop-bucket.git
+    sysinternals: git@github.com:niheaven/scoop-sysinternals.git
   winget:
     apps:
       - Proton.ProtonVPN
