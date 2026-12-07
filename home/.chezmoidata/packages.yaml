@@ -30,6 +30,7 @@ packages:
       - perf
       - tlp
       - tlp-pd
+      - dnscrypt-proxy
     cli:
       - 7zip
       - bat

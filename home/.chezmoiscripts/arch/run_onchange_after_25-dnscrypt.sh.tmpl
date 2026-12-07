@@ -1,0 +1,64 @@
+#!/bin/sh
+# dnscrypt-proxy (installed by 10-packages): local resolver with a blocklist
+set -eu
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+cat >"$tmp/dnscrypt-proxy.toml" <<'TOML'
+# managed by chezmoi
+listen_addresses = ['127.0.0.1:53']
+server_names = ['quad9-dnscrypt-ip4-nofilter-pri', 'quad9-doh-ip4-port443-nofilter-pri', 'cloudflare']
+
+[blocked_names]
+blocked_names_file = '/etc/dnscrypt-proxy/blocked-names.txt'
+
+[sources.public-resolvers]
+urls = [
+  'https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/public-resolvers.md',
+  'https://download.dnscrypt.info/resolvers-list/v3/public-resolvers.md',
+]
+cache_file = '/var/cache/dnscrypt-proxy/public-resolvers.md'
+minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
+refresh_delay = 73
+TOML
+
+cat >"$tmp/dnscrypt-blocklist" <<'SCRIPT'
+{{ include ".chezmoitemplates/dnscrypt/blocklist.sh" -}}
+SCRIPT
+
+cat >"$tmp/dnscrypt-blocklist.service" <<'UNIT'
+# managed by chezmoi
+[Unit]
+Description=Refresh the dnscrypt-proxy blocklist
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/dnscrypt-blocklist
+UNIT
+
+cat >"$tmp/dnscrypt-blocklist.timer" <<'UNIT'
+# managed by chezmoi
+[Unit]
+Description=Daily dnscrypt-proxy blocklist refresh
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+UNIT
+
+sudo install -o root -g root -m 0644 "$tmp/dnscrypt-proxy.toml" /etc/dnscrypt-proxy/dnscrypt-proxy.toml
+sudo install -o root -g root -m 0755 "$tmp/dnscrypt-blocklist" /usr/local/bin/
+sudo install -o root -g root -m 0644 "$tmp/dnscrypt-blocklist.service" "$tmp/dnscrypt-blocklist.timer" /etc/systemd/system/
+sudo systemctl daemon-reload
+
+sudo /usr/local/bin/dnscrypt-blocklist
+sudo systemctl enable --now dnscrypt-blocklist.timer
+sudo systemctl enable dnscrypt-proxy.service
+sudo systemctl restart dnscrypt-proxy.service

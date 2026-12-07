@@ -8,8 +8,9 @@
 
 {{ $h := includeTemplate "host" . | fromJson }}
 {{ if not (has "tpad" $h.sets) }}
-# ThinkPad only: iwd network, fan, TLP
+# ThinkPad only: iwd network, DNS, fan, TLP
 .chezmoiscripts/arch/20-network.sh
+.chezmoiscripts/arch/25-dnscrypt.sh
 .chezmoiscripts/arch/70-thinkpad.sh
 .chezmoiscripts/arch/75-tlp.sh
 {{ end }}
