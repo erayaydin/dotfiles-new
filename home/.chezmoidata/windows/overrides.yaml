@@ -1,0 +1,32 @@
+# Windows: tweak-tool settings kept on purpose (security, updates, features, maintenance)
+windows:
+  overrides:
+    admin:
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System':
+        EnableSmartScreen: 0
+        AllowClipboardHistory: 0
+      # HKCU policy keys are read-only without admin
+      'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments':
+        SaveZoneInformation: 1  # no Mark-of-the-Web
+      'HKLM:\SOFTWARE\Policies\Microsoft\Biometrics':
+        Enabled: 0  # no Windows Hello biometrics
+      'HKLM:\SOFTWARE\Policies\Microsoft\WindowsStore':
+        AutoDownload: 2  # no Store app auto-updates
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU':
+        NoAutoUpdate: 0
+        AUOptions: 2  # notify before download
+        NoAutoRebootWithLoggedOnUsers: 1
+      'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile':
+        SystemResponsiveness: 1
+        NetworkThrottlingIndex: 4294967295  # off
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Psched':
+        NonBestEffortLimit: 0  # no reserved bandwidth
+    services:
+      WSearch: Disabled
+    tasks:
+      '\Microsoft\Windows\DiskCleanup\SilentCleanup': false
+      '\Microsoft\Windows\Maintenance\WinSAT': false
+      '\Microsoft\Windows\RecoveryEnvironment\VerifyWinRE': false
+      # time sync stays on
+      '\Microsoft\Windows\Time Synchronization\ForceSynchronizeTime': true
+      '\Microsoft\Windows\Time Synchronization\SynchronizeTime': true
