@@ -41,6 +41,7 @@
 .local/etc/systemd/**
 .local/share/applications
 .local/share/applications/**
+.local/etc/chromium-flags.conf
 .local/etc/user-dirs.conf
 .local/etc/user-dirs.dirs
 .local/etc/sh/interactive.d/80-screens.sh
