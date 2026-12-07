@@ -1,0 +1,4 @@
+# Wi-Fi networks whose DNS goes through dnscrypt-proxy (ad blocking)
+network:
+  adblock_ssids:
+    - ERAY-DROID

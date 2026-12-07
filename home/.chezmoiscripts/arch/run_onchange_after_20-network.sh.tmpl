@@ -17,12 +17,43 @@ RequiredForOnline=no
 
 [Network]
 DHCP=yes
+# dnscrypt-proxy (ad blocking)
+DNS=127.0.0.1
 
 [DHCPv4]
 RouteMetric=100
+UseDNS=no
+
+[DHCPv6]
+UseDNS=no
 
 [IPv6AcceptRA]
 RouteMetric=100
+UseDNS=no
+EOF
+
+sudo tee /etc/systemd/network/24-wireless-adblock.network >/dev/null <<'EOF'
+# managed by chezmoi
+[Match]
+Type=wlan
+SSID={{ .network.adblock_ssids | join " " }}
+
+[Network]
+DHCP=yes
+IgnoreCarrierLoss=3s
+# dnscrypt-proxy (ad blocking)
+DNS=127.0.0.1
+
+[DHCPv4]
+RouteMetric=600
+UseDNS=no
+
+[DHCPv6]
+UseDNS=no
+
+[IPv6AcceptRA]
+RouteMetric=600
+UseDNS=no
 EOF
 
 sudo tee /etc/systemd/network/25-wireless.network >/dev/null <<'EOF'
@@ -42,5 +73,9 @@ RouteMetric=600
 RouteMetric=600
 EOF
 
+# resolved's stub; a plain file also becomes a global DNS server
+sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+
 sudo systemctl enable --now systemd-networkd.service
+sudo networkctl reload
 sudo systemctl restart iwd.service
