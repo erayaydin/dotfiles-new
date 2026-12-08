@@ -10,7 +10,7 @@ config.launch_menu = {
 	{ label = "Windows PowerShell", args = { "powershell.exe", "-NoLogo" } },
 }
 {{- else }}
-config.default_prog = { "zsh", "-lc", "exec tmux new-session -A -s main" }
+config.default_prog = { "zsh", "-lc", "exec tmux-term" }
 config.launch_menu = {
 	{ label = "zsh (no tmux)", args = { "zsh", "-l" } },
 }
