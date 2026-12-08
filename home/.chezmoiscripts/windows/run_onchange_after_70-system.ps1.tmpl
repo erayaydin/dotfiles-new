@@ -1,0 +1,205 @@
+{{- /* Data: .chezmoidata/windows/*.yaml, one file per group */ -}}
+# Windows system settings.
+# `user` registry values are written directly; the rest (admin registry,
+# features, services, tasks, apps) runs once elevated, only if something differs.
+# Re-runs whenever the rendered data changes.
+param([string]$Log)
+$ErrorActionPreference = 'Stop'
+
+$groups = @'
+{{ .windows | toJson }}
+'@ | ConvertFrom-Json -AsHashtable
+
+$failed = [System.Collections.Generic.List[string]]::new()
+
+function Say($msg) {
+    if ($Log) {
+        Add-Content -LiteralPath $Log -Value $msg
+    } else {
+        Write-Host $msg
+    }
+}
+
+function Invoke-Step($what, [scriptblock]$do) {
+    try {
+        & $do
+        Say $what
+    } catch {
+        $failed.Add("${what}: $($_.Exception.Message)")
+    }
+}
+
+function Get-Setting($section) {
+    foreach ($g in $groups.Values) {
+        $keys = $g[$section]
+        if (-not $keys) { continue }
+        foreach ($key in $keys.Keys) {
+            foreach ($name in $keys[$key].Keys) {
+                $value = $keys[$key][$name]
+                if ($value -is [string]) {
+                    $kind = 'String'
+                    $data = $value
+                } else {
+                    $kind = 'DWord'
+                    $data = [BitConverter]::ToInt32([BitConverter]::GetBytes([uint32]$value), 0)
+                }
+                [pscustomobject]@{ Key = $key; Name = $name; Kind = $kind; Data = $data }
+            }
+        }
+    }
+}
+
+function Get-List($section) {
+    foreach ($g in $groups.Values) {
+        if ($g[$section]) { $g[$section] }
+    }
+}
+
+function Get-Map($section) {
+    $map = @{}
+    foreach ($g in $groups.Values) {
+        if (-not $g[$section]) { continue }
+        foreach ($k in $g[$section].Keys) { $map[$k] = $g[$section][$k] }
+    }
+    return $map
+}
+
+function Open-Hive($path) {
+    $hive, $sub = $path -split ':\\', 2
+    $root = switch ($hive) {
+        'HKCU' { [Microsoft.Win32.Registry]::CurrentUser }
+        'HKLM' { [Microsoft.Win32.Registry]::LocalMachine }
+        default { throw "unknown hive: $path" }
+    }
+    return $root, $sub
+}
+
+function Test-Reg($v) {
+    $root, $sub = Open-Hive $v.Key
+    try {
+        $k = $root.OpenSubKey($sub)
+    } catch {
+        return $false
+    }
+    if (-not $k) { return $false }
+    try {
+        if ($k.GetValueNames() -notcontains $v.Name) { return $false }
+        $now = $k.GetValue($v.Name, $null, 'DoNotExpandEnvironmentNames')
+        return ($k.GetValueKind($v.Name) -eq $v.Kind) -and ($now -ceq $v.Data)
+    } finally {
+        $k.Close()
+    }
+}
+
+function Write-Reg($v) {
+    $root, $sub = Open-Hive $v.Key
+    $k = $root.CreateSubKey($sub)
+    try {
+        $k.SetValue($v.Name, $v.Data, $v.Kind)
+    } finally {
+        $k.Close()
+    }
+}
+
+function Get-Task($path) {
+    $i = $path.LastIndexOf('\')
+    $dir = $path.Substring(0, $i + 1)
+    $name = $path.Substring($i + 1)
+    Get-ScheduledTask -TaskPath $dir -TaskName $name -ErrorAction SilentlyContinue
+}
+
+function Write-StartType($name, $type) {
+    try {
+        Set-Service -Name $name -StartupType $type
+    } catch {
+        # protected services: same change through the registry, active after reboot
+        $start = @{ Automatic = 2; Manual = 3; Disabled = 4 }[$type]
+        Set-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\$name" -Name Start -Value $start
+    }
+    if ($type -eq 'Disabled') {
+        Stop-Service -Name $name -Force -ErrorAction SilentlyContinue
+    }
+}
+
+function Get-Pending {
+    $services = (Get-Map 'services').GetEnumerator() | Where-Object {
+        $s = Get-Service -Name $_.Key -ErrorAction SilentlyContinue
+        $s -and "$($s.StartType)" -ne $_.Value
+    }
+    $tasks = (Get-Map 'tasks').GetEnumerator() | Where-Object {
+        $t = Get-Task $_.Key
+        $t -and (($t.State -ne 'Disabled') -ne $_.Value)
+    }
+    [ordered]@{
+        Registry = @(Get-Setting 'admin' | Where-Object { -not (Test-Reg $_) })
+        Features = @(Get-List 'features' | Where-Object {
+                (Get-CimInstance Win32_OptionalFeature -Filter "Name='$_'").InstallState -ne 1
+            })
+        Services = @($services)
+        Tasks = @($tasks)
+        Apps = @(Get-List 'apps' | Where-Object { Get-AppxPackage -Name $_ })
+    }
+}
+
+if (-not $Log) {
+    $changed = $false
+    foreach ($v in Get-Setting 'user') {
+        if (Test-Reg $v) { continue }
+        Invoke-Step "set $($v.Key)\$($v.Name)" { Write-Reg $v }
+        $changed = $true
+    }
+    if ($changed) { Say 'sign out (or restart Explorer) for Explorer and taskbar changes' }
+
+    $pending = Get-Pending
+    $count = ($pending.Values | ForEach-Object Count | Measure-Object -Sum).Sum
+    if ($count) {
+        Say "elevating for $count change(s)"
+        $out = Join-Path ([IO.Path]::GetTempPath()) "chezmoi-system-$PID.log"
+        $argv = @('-NoLogo', '-NoProfile', '-File', "`"$PSCommandPath`"", '-Log', "`"$out`"")
+        try {
+            $p = Start-Process pwsh -Verb RunAs -Wait -PassThru -WindowStyle Hidden -ArgumentList $argv
+            if ($p.ExitCode) { $failed.Add("elevated part exited with $($p.ExitCode)") }
+        } catch {
+            $failed.Add("elevation: $($_.Exception.Message)")
+        }
+        if (Test-Path -LiteralPath $out) {
+            Get-Content -LiteralPath $out | ForEach-Object { Say $_ }
+            Remove-Item -LiteralPath $out
+        }
+    }
+} else {
+    $pending = Get-Pending
+    foreach ($v in $pending.Registry) {
+        Invoke-Step "set $($v.Key)\$($v.Name)" { Write-Reg $v }
+    }
+    foreach ($f in $pending.Features) {
+        Invoke-Step "enable feature $f (reboot needed)" {
+            Enable-WindowsOptionalFeature -Online -FeatureName $f -All -NoRestart | Out-Null
+        }
+    }
+    foreach ($s in $pending.Services) {
+        Invoke-Step "service $($s.Key): $($s.Value)" { Write-StartType $s.Key $s.Value }
+    }
+    foreach ($t in $pending.Tasks) {
+        $state = if ($t.Value) { 'enabled' } else { 'disabled' }
+        Invoke-Step "task $($t.Key): $state" {
+            if ($t.Value) {
+                Get-Task $t.Key | Enable-ScheduledTask | Out-Null
+            } else {
+                Get-Task $t.Key | Disable-ScheduledTask | Out-Null
+            }
+        }
+    }
+    foreach ($a in $pending.Apps) {
+        Invoke-Step "remove app $a" {
+            Get-AppxPackage -AllUsers -Name $a | Remove-AppxPackage -AllUsers
+            Get-AppxProvisionedPackage -Online | Where-Object DisplayName -EQ $a |
+                Remove-AppxProvisionedPackage -Online | Out-Null
+        }
+    }
+}
+
+if ($failed.Count) {
+    foreach ($f in $failed) { Say "failed: $f" }
+    exit 1
+}

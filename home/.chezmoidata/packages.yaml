@@ -317,7 +317,6 @@ packages:
       - minikube
       - wtfis
       - nghttp2
-      - jcode
       - gcc
       - mono
   cask:
@@ -386,6 +385,7 @@ packages:
       - oh-my-posh
       - gopass
       - windirstat
+      - sysmon
       - scoop-search
       - scoop-completion
       - dirhash
@@ -409,13 +409,15 @@ packages:
       - pipx
     dev:
       - docker
+      - claude-code
       - make
       - cmake
       - terraform
-      - wiresock
       - gcc
       - dotnet-sdk
       - upm
+      - doxygen
+      - graphviz
     apps:
       - wezterm
       - qutebrowser
@@ -432,9 +434,6 @@ packages:
       - protonmail-bridge
       - homekeeper
       - homekeeper-app
-      - komorebi
-      - yasb
-      - autohotkey
       - powertoys
       - keyviz
       - winmerge
@@ -463,11 +462,11 @@ packages:
     games: git@github.com:Calinou/scoop-games.git
     erayaydin: git@github.com:erayaydin/bucket.git
     radkod: git@github.com:RadKod/scoop-bucket.git
+    sysinternals: git@github.com:niheaven/scoop-sysinternals.git
   winget:
     apps:
       - Proton.ProtonVPN
       - Audacity.Audacity
-      - Microsoft.WindowsTerminal
     ide:
       - Unity.UnityHub
     games:

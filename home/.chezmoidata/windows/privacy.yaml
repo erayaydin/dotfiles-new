@@ -1,0 +1,188 @@
+# Windows: telemetry and privacy (Windows, Office, Visual Studio, browsers)
+windows:
+  privacy:
+    user:
+      'HKCU:\Software\Microsoft\Windows\CurrentVersion\Privacy':
+        TailoredExperiencesWithDiagnosticDataEnabled: 0
+      'HKCU:\Software\Microsoft\Siuf\Rules':
+        NumberOfSIUFInPeriod: 0  # no feedback prompts
+      'HKCU:\Software\Microsoft\InputPersonalization':
+        RestrictImplicitTextCollection: 1
+      'HKCU:\Software\Microsoft\Personalization\Settings':
+        AcceptedPrivacyPolicy: 0
+    admin:
+      'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection':
+        AllowTelemetry: 0
+        MaxTelemetryAllowed: 0
+      'HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting':
+        Disabled: 1
+      'HKLM:\SYSTEM\CurrentControlSet\Control\Remote Assistance':
+        fAllowToGetHelp: 0
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection':
+        AllowTelemetry: 0
+        DoNotShowFeedbackNotifications: 1
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo':
+        DisabledByGroupPolicy: 1
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat':
+        AITEnable: 0
+        DisableEngine: 1
+        DisableInventory: 1
+        DisablePCA: 1
+        DisableUAR: 1
+        SbEnable: 0
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy':
+        LetAppsActivateWithVoice: 2
+        LetAppsSyncWithDevices: 2
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent':
+        DisableCloudOptimizedContent: 1
+        DisableSoftLanding: 1
+        DisableWindowsConsumerFeatures: 1
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Connect':
+        AllowProjectionToPC: 0
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer':
+        DisableSearchBoxSuggestions: 1
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors':
+        DisableLocation: 1
+        DisableLocationScripting: 1
+        DisableWindowsLocationProvider: 1
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Messaging':
+        AllowMessageSync: 0
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\OneDrive':
+        DisableFileSyncNGSC: 1
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\SettingSync':
+        DisableApplicationSettingSync: 2
+        DisableApplicationSettingSyncUserOverride: 1
+        DisableCredentialsSettingSync: 2
+        DisableCredentialsSettingSyncUserOverride: 1
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System':
+        AllowCrossDeviceClipboard: 0
+        EnableActivityFeed: 0
+        EnableCdp: 0
+        EnableMmx: 0
+        PublishUserActivities: 0
+        RSoPLogging: 0
+        UploadUserActivities: 0
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\TabletPC':
+        PreventHandwritingDataSharing: 1
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting':
+        Disabled: 1
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Feeds':
+        EnableFeeds: 0
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search':
+        AllowCloudSearch: 0
+        AllowCortana: 0
+        ConnectedSearchUseWeb: 0
+        ConnectedSearchUseWebOverMeteredConnections: 0
+        DisableWebSearch: 1
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsAI':
+        DisableAIDataAnalysis: 1  # no Recall
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot':
+        TurnOffWindowsCopilot: 1
+      'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\CurrentVersion\Software Protection Platform':
+        NoGenTicket: 1
+      'HKLM:\SOFTWARE\Policies\Microsoft\Dsh':
+        AllowNewsAndInterests: 0  # no Widgets
+      'HKLM:\SOFTWARE\Policies\Microsoft\FindMyDevice':
+        AllowFindMyDevice: 0
+      'HKLM:\SOFTWARE\Policies\Microsoft\InputPersonalization':
+        AllowInputPersonalization: 0
+      'HKLM:\SOFTWARE\Policies\Microsoft\PCHealth\ErrorReporting':
+        DoReport: 0
+      'HKLM:\SOFTWARE\Policies\Microsoft\Speech':
+        AllowSpeechModelUpdate: 0
+      'HKLM:\SOFTWARE\Policies\Microsoft\SQMClient\Windows':
+        CEIPEnable: 0
+      'HKLM:\SOFTWARE\Policies\Microsoft\WindowsInkWorkspace':
+        AllowSuggestedAppsInWindowsInkWorkspace: 0
+        AllowWindowsInkWorkspace: 0
+      'HKLM:\SOFTWARE\Policies\Microsoft\MicrosoftEdge\BooksLibrary':
+        EnableExtendedBooksTelemetry: 0
+      'HKLM:\SOFTWARE\Policies\Microsoft\VisualStudio\Feedback':
+        DisableEmailInput: 1
+        DisableFeedbackDialog: 1
+        DisableScreenshotCapture: 1
+      'HKLM:\SOFTWARE\Policies\Microsoft\VisualStudio\SQM':
+        OptIn: 0
+      'HKLM:\SOFTWARE\Policies\Microsoft\Edge':
+        ComposeInlineEnabled: 0
+        DefaultBrowserSettingsCampaignEnabled: 0
+        Edge3PSerpTelemetryEnabled: 0
+        ExtensionManifestV2Availability: 2  # keep MV2 extensions
+        HubsSidebarEnabled: 0
+        MetricsReportingEnabled: 0
+        PersonalizationReportingEnabled: 0
+        SpotlightExperiencesAndRecommendationsEnabled: 0
+        UserFeedbackAllowed: 0
+        WebWidgetAllowed: 0
+      'HKLM:\SOFTWARE\Policies\Google\Chrome':
+        ChromeCleanupEnabled: 0
+        ChromeCleanupReportingEnabled: 0
+        DeviceMetricsReportingEnabled: 0
+        ExtensionManifestV2Availability: 2  # keep MV2 extensions
+        MetricsReportingEnabled: 0
+        UserFeedbackAllowed: 0
+      'HKLM:\SOFTWARE\Policies\Mozilla\Firefox':
+        DisableDefaultBrowserAgent: 1
+        DisableTelemetry: 1
+      # HKCU policy keys are read-only without admin
+      'HKCU:\Software\Policies\Microsoft\Windows\Explorer':
+        DisableSearchBoxSuggestions: 1
+      'HKCU:\Software\Policies\Microsoft\Windows\WindowsAI':
+        DisableAIDataAnalysis: 1
+      'HKCU:\Software\Policies\Microsoft\Windows\WindowsCopilot':
+        TurnOffWindowsCopilot: 1
+      'HKCU:\Software\Policies\Microsoft\Edge':
+        HubsSidebarEnabled: 0
+        MetricsReportingEnabled: 0
+        PersonalizationReportingEnabled: 0
+        SpotlightExperiencesAndRecommendationsEnabled: 0
+        UserFeedbackAllowed: 0
+      'HKCU:\Software\Policies\Microsoft\MicrosoftEdge\BooksLibrary':
+        EnableExtendedBooksTelemetry: 0
+      'HKCU:\Software\Policies\Microsoft\Office\16.0\OSM':
+        EnableLogging: 0
+        EnableUpload: 0
+      'HKCU:\Software\Policies\Microsoft\Office\16.0\OSM\preventedapplications':
+        accesssolution: 1
+        olksolution: 1
+        onenotesolution: 1
+        pptsolution: 1
+        projectsolution: 1
+        publishersolution: 1
+        visiosolution: 1
+        wdsolution: 1
+        xlsolution: 1
+      'HKCU:\Software\Policies\Microsoft\Office\16.0\OSM\preventedsolutiontypes':
+        agave: 1
+        appaddins: 1
+        comaddins: 1
+        documentfiles: 1
+        templatefiles: 1
+    services:
+      DiagTrack: Disabled
+      diagsvc: Disabled
+      dmwappushservice: Disabled
+      PcaSvc: Disabled
+      WdiServiceHost: Disabled
+      wercplsupport: Disabled
+      WerSvc: Disabled
+      wisvc: Disabled
+      WMPNetworkSvc: Disabled
+    tasks:
+      '\Microsoft\Windows\Application Experience\PcaPatchDbTask': false
+      '\Microsoft\Windows\Application Experience\StartupAppTask': false
+      '\Microsoft\Windows\Autochk\Proxy': false
+      '\Microsoft\Windows\CloudExperienceHost\CreateObjectTask': false
+      '\Microsoft\Windows\Customer Experience Improvement Program\Consolidator': false
+      '\Microsoft\Windows\Customer Experience Improvement Program\UsbCeip': false
+      '\Microsoft\Windows\Device Information\Device': false
+      '\Microsoft\Windows\Device Information\Device User': false
+      '\Microsoft\Windows\DiskDiagnostic\Microsoft-Windows-DiskDiagnosticDataCollector': false
+      '\Microsoft\Windows\DiskFootprint\Diagnostics': false
+      '\Microsoft\Windows\Feedback\Siuf\DmClient': false
+      '\Microsoft\Windows\Feedback\Siuf\DmClientOnScenarioDownload': false
+      '\Microsoft\Windows\Flighting\FeatureConfig\BootstrapUsageDataReporting': false
+      '\Microsoft\Windows\Maps\MapsUpdateTask': false
+      '\Microsoft\Windows\Power Efficiency Diagnostics\AnalyzeSystem': false
+      '\Microsoft\Windows\Shell\FamilySafetyMonitor': false
+      '\Microsoft\Windows\Windows Error Reporting\QueueReporting': false

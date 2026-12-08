@@ -19,6 +19,10 @@
 .chezmoiscripts/arch/70-thinkpad.sh
 .chezmoiscripts/arch/75-tlp.sh
 {{ end }}
+{{ if not (has "apps" $h.sets) }}
+# WezTerm hosts only: Neovim context menu
+.chezmoiscripts/windows/60-neovim-context-menu.ps1
+{{ end }}
 
 {{ if ne .chezmoi.os "linux" }}
 .local/etc/X11

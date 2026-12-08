@@ -1,0 +1,10 @@
+# Windows: dual-boot with Arch
+windows:
+  dualboot:
+    admin:
+      'HKLM:\SYSTEM\CurrentControlSet\Control\TimeZoneInformation':
+        RealTimeIsUniversal: 1  # RTC in UTC, like Linux
+      'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power':
+        HiberbootEnabled: 0  # no fast startup
+      'HKLM:\SYSTEM\CurrentControlSet\Control\Power':
+        HibernateEnabled: 0
